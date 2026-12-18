@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if [ -s pdfjs/pdf.min.mjs ] && [ -s pdfjs/pdf.worker.min.mjs ] && [ -s pdfjs/LICENSE ]; then
+if [ -s pdfjs/pdf.min.mjs ] && [ -s pdfjs/pdf.worker.min.mjs ] && [ -s pdfjs/LICENSE ] && grep -qx "6.5.438 legacy" pdfjs/jobpilot-build.txt 2>/dev/null; then
   exit 0
 fi
 archive=$(mktemp)
@@ -17,7 +17,7 @@ d.mkdir(exist_ok=True)
 with tarfile.open(p,"r:gz") as t:
     for member in t.getmembers():
         name=pathlib.PurePosixPath(member.name)
-        if member.name in ("package/build/pdf.min.mjs","package/build/pdf.worker.min.mjs","package/LICENSE"):
+        if member.name in ("package/legacy/build/pdf.min.mjs","package/legacy/build/pdf.worker.min.mjs","package/LICENSE"):
             relative=pathlib.Path(name.name)
         elif member.isfile() and len(name.parts)==3 and tuple(name.parts[:2]) in (("package","cmaps"),("package","standard_fonts")) and name.name not in (".",".."):
             relative=pathlib.Path(*name.parts[1:])
@@ -29,5 +29,6 @@ with tarfile.open(p,"r:gz") as t:
 for required in ("pdf.min.mjs","pdf.worker.min.mjs","LICENSE"):
     if not (d/required).stat().st_size:
         raise SystemExit("Incomplete PDF.js package.")
-print("Pinned official PDF.js 6.5.438, license, character maps, and standard fonts verified.")
+(d/"jobpilot-build.txt").write_text("6.5.438 legacy\n",encoding="utf-8")
+print("Pinned official PDF.js 6.5.438 legacy builds, license, and text support assets verified.")
 PY
