@@ -1,212 +1,225 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f3f5f3">
-<title>JobPilot — Job search dashboard</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0e15">
+<title>JobPilot • Your job feed</title>
 <style>
-:root{--bg:#f3f5f3;--paper:#fff;--ink:#172921;--muted:#53665d;--line:#e2e9e4;--green:#247453;--dark:#17362b;--mint:#cef17d;--soft:#edf6ef;--radius:21px;--shadow:0 12px 40px #17362b0c;--max:1180px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink)}a{color:inherit}button,input,select{font:inherit}button,a,select{touch-action:manipulation}:focus-visible{outline:3px solid #287c5b;outline-offset:4px}.skip{position:fixed;left:14px;top:14px;z-index:10;transform:translateY(-160%);background:#fff;padding:.6rem .95rem;border-radius:8px}.skip:focus{transform:none}.shell{width:min(var(--max),calc(100% - 52px));margin-inline:auto}.site-head{background:#fff;border-bottom:1px solid var(--line)}.topbar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;gap:11px;align-items:center;text-decoration:none;font-weight:760;font-size:1.23rem;letter-spacing:-.055em}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#193a2e;color:#d7f68e}.brand-mark svg{width:22px;height:22px}.toplinks{display:flex;align-items:center;gap:22px;font-size:.86rem;font-weight:650}.toplinks a{text-decoration:none}.toplinks a:not(.btn){color:var(--muted)}.toplinks a:not(.btn):hover{color:#174f3a}.btn{display:inline-flex;min-height:42px;align-items:center;justify-content:center;gap:7px;border-radius:9px;border:1px solid var(--line);padding:.54rem .86rem;background:#fff;color:var(--ink);font-weight:700;font-size:.85rem;text-decoration:none;cursor:pointer;white-space:nowrap}.btn:hover{background:#edf6ef;border-color:#afd1ba}.btn svg{width:16px;height:16px;flex:none}.btn-main{color:#17352a;background:var(--mint);border-color:var(--mint)}.btn-main:hover{background:#dcf5a2;border-color:#dcf5a2}.hero{position:relative;isolation:isolate;min-height:320px;overflow:hidden;margin:36px 0 20px;border-radius:26px;background:linear-gradient(117deg,#112d25 20%,#194535 100%);display:flex;align-items:center;color:#fff;padding:clamp(24px,4.3vw,62px)}.hero::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 87% 54%,#8acf7426 0%,transparent 45%)}.hero-copy{position:relative;z-index:1;max-width:min(620px,67%)}.kicker{display:flex;align-items:center;gap:9px;margin:0 0 .75rem;color:var(--green);font-size:.69rem;line-height:1.15;font-weight:820;letter-spacing:.139em;text-transform:uppercase}.hero .kicker{color:#d3edbb}.kicker-dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #c4ef9926}.hero h1{font-size:clamp(2.5rem,5.8vw,5rem);line-height:.98;font-weight:760;letter-spacing:-.077em;margin:0 0 .85rem}.hero h1 span{color:var(--mint)}.hero p:not(.kicker){max-width:490px;margin:0 0 1.2rem;color:#e0eae3;font-size:clamp(.93rem,1.5vw,1.08rem)}.hero p.hero-privacy{font-size:.72rem;margin:.55rem 0 0;color:#cddfce}.hero .actions{display:flex;flex-wrap:wrap;gap:9px}.hero .hero-quiet{background:#ffffff14;border-color:#ffffff38;color:#f1f8f1}.hero .hero-quiet:hover{background:#ffffff26}.hero-art{position:absolute;right:0;top:0;height:100%;width:49%;z-index:-1;opacity:.92}.hero-art svg{width:100%;height:100%}.statusbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:.92rem 0 1.15rem;font-size:.8rem;color:var(--muted);font-weight:600}.data-status{display:inline-flex;gap:8px;align-items:center;padding:.27rem .63rem;background:#e6efe7;color:#245e45;border-radius:30px;font-weight:750}.data-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#3e9462}.secondary-status{text-align:right}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 38px}.metric{position:relative;min-height:109px;padding:16px 17px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}.metric strong{font-size:2.0rem;line-height:1.07;letter-spacing:-.055em;display:block;margin:.17rem 0 .1rem}.metric .metric-label{font-size:.8rem;color:var(--muted);font-weight:700}.metric .metric-icon{position:absolute;top:16px;right:15px;background:var(--soft);color:#327353;border-radius:9px;display:grid;place-items:center;width:34px;height:34px}.metric-icon svg{width:17px;height:17px}.board{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:24px;align-items:start}.section-head h2,.flow h2{font-size:clamp(1.5rem,2.4vw,2.12rem);line-height:1.1;letter-spacing:-.05em;margin:.12rem 0 .37rem}.section-head p{margin:0 0 1.1rem;color:var(--muted);font-size:.88rem}.filters{display:grid;grid-template-columns:minmax(140px,1fr) auto auto;gap:8px;margin:0 0 14px}.field{position:relative;display:flex;min-width:0;align-items:center}.field svg{width:16px;height:16px;position:absolute;left:12px;color:#557265;pointer-events:none}.filters input,.filters select{min-height:45px;width:100%;border:1px solid #dbe6dd;border-radius:9px;background:#fff;color:var(--ink);font-weight:550;font-size:.83rem}.filters input{padding:.55rem .7rem .55rem 2.05rem}.filters input::placeholder{color:#607168}.filters select{padding:.55rem 1.65rem .55rem .62rem;text-overflow:ellipsis}.hide-visually{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.results-meta{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;color:var(--muted);font-size:.78rem;gap:8px}.jobs{display:grid;gap:11px}.job,.empty,.flow,.side-note{border:1px solid var(--line);background:#fff;border-radius:var(--radius)}.job{padding:16px 17px;min-width:0;box-shadow:0 2px 12px #17292108}.job-top{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:start}.glyph{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:#1e643f;background:#e7f2e8;font-size:1.06rem;font-weight:780}.job h3{font-size:1.06rem;line-height:1.24;letter-spacing:-.025em;margin:.16rem 0 .16rem;overflow-wrap:anywhere}.job h3 a{text-decoration:none}.job h3 a:hover{text-decoration:underline}.job-company{color:var(--muted);font-size:.82rem;margin:0;overflow-wrap:anywhere}.score{padding:.27rem .52rem;border-radius:30px;white-space:nowrap;background:#e9f5dc;color:#235736;font-weight:800;font-size:.74rem}.tags{display:flex;flex-wrap:wrap;gap:5px;padding:0;margin:.68rem 0;list-style:none}.pill{font-size:.72rem;line-height:1.25;border-radius:6px;padding:.3rem .44rem;background:#f0f3f0;color:#405a4d;font-weight:650;overflow-wrap:anywhere}.pill.good{background:#e5f3e9;color:#256044}.pill.warn{background:#fff0de;color:#825322}.job-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:.64rem 0 .8rem;font-size:.79rem;color:#485e52}.job-info div{min-width:0}.job-info dt{color:#263e31;font-weight:750}.job-info dd{margin:1px 0 0;overflow-wrap:anywhere}.job-footer{display:flex;justify-content:space-between;align-items:center;gap:9px;border-top:1px solid #edf1ee;padding-top:.66rem;font-size:.72rem;color:#53665d;overflow-wrap:anywhere}.job-footer .btn{min-height:34px;padding:.31rem .51rem;font-size:.75rem}.empty{display:grid;justify-items:start;align-content:center;min-height:225px;padding:clamp(18px,3vw,29px);box-shadow:var(--shadow)}.empty-logo{width:45px;height:45px;display:grid;place-items:center;background:#eaf3ea;border-radius:13px;color:#307656;margin-bottom:9px}.empty-logo svg{width:23px;height:23px}.empty h3{font-size:1.2rem;letter-spacing:-.032em;margin:.05rem 0 .34rem}.empty p{font-size:.86rem;max-width:460px;color:var(--muted);margin:0}.empty[hidden],.statusbar [hidden]{display:none}.empty .btn{margin-top:.75rem}.snapshot-link{font-size:.76rem;text-underline-offset:3px;margin-top:.45rem;color:#226447;font-weight:650}.sidebar{display:grid;gap:14px}.flow{padding:21px 19px;box-shadow:var(--shadow)}.flow h2{font-size:1.35rem;margin-bottom:.74rem}.flow ol{list-style:none;padding:0;margin:.55rem 0 0}.flow li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:.5rem 0;min-height:56px}.flow li+li{border-top:1px solid #edf1ee}.flow .step{display:grid;place-items:center;width:27px;height:27px;background:#edf4ec;color:#2c674a;border-radius:8px;font-size:.72rem;font-weight:820}.flow strong{display:block;font-size:.83rem}.flow p{font-size:.77rem;line-height:1.42;color:var(--muted);margin:.16rem 0 .08rem}.side-note{background:#dfeee3;border-color:#d6e8da;padding:16px 17px;font-size:.79rem;color:#36564a}.side-note strong{color:#243b30;font-size:.84rem}.side-note p{margin:.26rem 0}.side-note a{font-weight:760;text-underline-offset:2px}.foot{border-top:1px solid var(--line);margin:49px 0 0;padding:19px 0 25px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.73rem}.foot a{font-weight:750;text-underline-offset:2px}.foot .mini{font-weight:830;color:#2b4c3c}.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.storage-line{font-size:.75rem;color:var(--muted);margin:.6rem 0 0}
-@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr) 255px;gap:15px}.toplinks{gap:13px}.hero-art{opacity:.72}.hero-copy{max-width:72%}}
-@media(max-width:730px){.shell{width:calc(100% - 32px)}.topbar{min-height:63px}.toplinks a:not(.btn){display:none}.hero{min-height:290px;margin-top:19px}.hero-copy{max-width:100%}.hero-art{right:-21%;width:77%;opacity:.33}.board{grid-template-columns:minmax(0,1fr)}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px;align-items:start}.metrics{margin-bottom:26px;gap:8px}.metric{padding:13px 10px;min-height:88px}.metric strong{font-size:1.4rem}.metric .metric-label{font-size:.7rem}.metric .metric-icon{display:none}}
-@media(max-width:420px){.shell{width:calc(100% - 24px)}.topbar{gap:6px}.toplinks .btn{min-height:36px;padding:.35rem .55rem;font-size:.75rem}.hero{min-height:270px;border-radius:19px;padding:22px 17px}.hero h1{font-size:2.55rem}.hero .btn{min-height:38px;padding:.4rem .53rem;font-size:.77rem}.hero-art{right:-34%;width:83%;opacity:.23}.sidebar{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters .field{grid-column:1 / -1}.secondary-status{font-size:.73rem}.job-info{grid-template-columns:1fr}.foot{display:block}.foot span{display:block;margin:.25rem 0}}
+:root{--bg:#0b0e15;--panel:#121722;--panel-alt:#171d2b;--raised:#1b2332;--stroke:#273144;--stroke-soft:#212a3b;--text:#f1f5fb;--muted:#a9b7cc;--dim:#8899b2;--blue:#9caeff;--blue-fill:#a9b8ff;--violet:#bcabff;--bright:#75e7c1;--yellow:#f5c982;--fit:#8ae6bc;--max:1260px;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg)}*,::before,::after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}a{color:inherit}button,select,input{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer}:focus-visible{outline:2px solid #c1ccff;outline-offset:3px}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}.skip{position:fixed;z-index:20;left:10px;top:10px;transform:translateY(-150%);background:#232e46;padding:.55rem .8rem;border-radius:9px}.skip:focus{transform:none}.wrap{width:min(var(--max),calc(100% - 44px));margin-inline:auto}.top{position:sticky;top:0;z-index:5;background:#0c1018f2;border-bottom:1px solid var(--stroke-soft);backdrop-filter:blur(12px)}.topinner{height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:inline-flex;gap:10px;align-items:center;font-size:1.22rem;font-weight:790;letter-spacing:-.05em;text-decoration:none;white-space:nowrap}.brand span:first-child{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;color:#0d1634;background:linear-gradient(142deg,#b7c3ff,#899fff)}.brand .icon{width:21px;height:21px}.brand b{color:var(--blue);font-weight:840}.topright{display:flex;align-items:center;gap:10px}.topright .small-state{display:flex;align-items:center;gap:7px;color:#c6d0e5;font-size:.75rem;font-weight:700;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:var(--bright)}.btn,.icon-button{display:inline-flex;gap:7px;align-items:center;justify-content:center;border:1px solid #354058;border-radius:9px;background:#1c2638;color:#e9edfb;padding:.45rem .72rem;min-height:37px;font-size:.8rem;font-weight:730;line-height:1.15;text-decoration:none;white-space:nowrap}.btn:hover,.icon-button:hover{background:#27344d}.btn.primary{color:#141c36;background:var(--blue-fill);border-color:var(--blue-fill)}.btn.primary:hover{background:#c3ccff}.icon-button{width:36px;padding:0}.btn .icon{width:15px;height:15px}.desktop-left,.right-rail{position:sticky;top:79px;align-self:start}.layout{display:grid;grid-template-columns:205px minmax(0,1fr) 289px;gap:20px;padding-top:20px}.desktop-left{display:grid;gap:17px}.account{display:flex;align-items:center;gap:10px;padding:8px 5px 3px}.avatar{width:42px;height:42px;flex:none;display:grid;place-items:center;background:#222d47;border-radius:50%;font-size:.86rem;font-weight:850;letter-spacing:-.01em;color:#c5d0ff}.account strong,.activity-person strong{display:block;font-size:.84rem;line-height:1.2}.account small,.activity-person small{display:block;color:var(--muted);font-size:.71rem;margin-top:2px}.left-nav{display:grid;gap:3px}.left-nav a,.left-nav button,.bottom-nav button,.bottom-nav a{display:flex;align-items:center;gap:9px;min-height:43px;width:100%;color:var(--muted);font-size:.83rem;font-weight:720;background:transparent;border:1px solid transparent;border-radius:9px;text-decoration:none;padding:.53rem .63rem;white-space:nowrap}.left-nav :hover,.left-nav [aria-current=true]{color:var(--text);background:#171e2d;border-color:#263149}.left-nav [aria-current=true] .icon{color:var(--blue)}.left-nav .hint{color:var(--dim);font-weight:750;font-size:.63rem;letter-spacing:.11em;text-transform:uppercase;margin:.85rem .63rem .12rem}.left-foot{display:flex;flex-wrap:wrap;gap:7px 10px;padding:0 6px;font-size:.67rem;color:var(--dim)}.left-foot a{font-weight:650;text-decoration:none}.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid #344365;padding:.28rem .42rem;border-radius:30px;background:#202a40;color:#d1dbff;font-size:.65rem;line-height:1.02;font-weight:770;white-space:nowrap}.pill.demo{background:#362a43;color:#e3c8f7;border-color:#513a5e}.pill.good{background:#173833;color:var(--fit);border-color:#285451}.pill.warn{background:#403420;color:#ffdc9a;border-color:#594b32}.feed{min-width:0}.card{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;min-width:0}.feed-head{overflow:hidden;margin-bottom:11px}.feed-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 16px 11px}.feed-title h1{font-size:1.48rem;line-height:1.02;letter-spacing:-.06em;margin:0}.feed-title p{font-size:.76rem;color:var(--muted);margin:5px 0 0}.meta-report{font-weight:650;color:var(--muted);font-size:.71rem;text-align:right}.tabs{display:flex;align-items:center;gap:7px;border-top:1px solid var(--stroke-soft);padding:5px 8px 0;overflow:auto}.tab{border:0;border-bottom:2px solid transparent;min-height:37px;display:flex;align-items:center;gap:7px;background:transparent;white-space:nowrap;color:var(--muted);padding:.45rem .62rem;font-size:.79rem;font-weight:750}.tab[aria-selected=true]{color:#e3e8ff;border-bottom-color:var(--blue)}.tab:hover{background:#1a2333}.tab .icon{width:16px;height:16px}.tab-demo-mark{height:6px;width:6px;background:#cfaff8;border-radius:50%}.report-state{margin-bottom:11px;min-height:85px;display:flex;align-items:center;gap:11px;padding:13px 15px;background:linear-gradient(125deg,#19253e 0,#151a2a 63%);border-color:#344365}.state-icon{width:38px;height:38px;color:#bdcbff;background:#283754;display:grid;place-items:center;flex:none;border-radius:11px}.state-icon .icon{width:20px;height:20px}.state-info{min-width:0;flex:1}.state-info h2{font-size:.95rem;letter-spacing:-.025em;line-height:1.18;margin:0 0 2px}.state-info p{color:#b8c7df;font-size:.74rem;line-height:1.38;margin:0;max-width:360px}.state-actions{display:grid;gap:4px;justify-items:end;align-items:center}.state-actions .subtle{font-size:.65rem;text-decoration:underline;text-underline-offset:2px;color:#b9c9ed}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:11px;overflow:hidden}.stat{min-width:0;padding:8px 11px}.stat+.stat{border-left:1px solid var(--stroke-soft)}.stat label{display:block;color:var(--muted);font-size:.67rem;line-height:1.18;overflow-wrap:anywhere}.stat strong{font-size:1.08rem;letter-spacing:-.03em}.filter{display:flex;gap:7px;margin-bottom:9px;align-items:center}.field{position:relative;display:flex;align-items:center;min-width:0;flex:1}.field .icon{position:absolute;left:9px;width:16px;color:var(--muted);pointer-events:none}.field input,.filter select{background:#141b28;border:1px solid #303c52;border-radius:8px;min-height:36px;padding:.38rem .53rem;font-size:.75rem;min-width:0}.field input{padding-left:30px;width:100%}.field input::placeholder{color:#95a6bf}.filter select{max-width:140px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.list-meta{margin:0 0 7px;color:var(--dim);font-size:.69rem;display:flex;justify-content:space-between;gap:9px}.cards{display:grid;gap:9px}.post{padding:14px 14px 0}.post-top{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:9px;align-items:start}.company-avatar{width:40px;height:40px;border-radius:12px;color:#dbe0ff;background:#323b60;display:grid;place-items:center;font-weight:850;letter-spacing:-.04em}.company-avatar:nth-child(odd){background:#353d60}.post-title{font-size:.96rem;letter-spacing:-.025em;line-height:1.24;margin:0 0 2px;overflow-wrap:anywhere}.post-sub{font-size:.74rem;color:var(--muted);margin:0;overflow-wrap:anywhere}.post-sub b{color:#dbe4f7;font-weight:720}.post-body{margin:9px 0;display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}.post-body div{min-width:0;font-size:.72rem;color:#b5c2d9;overflow-wrap:anywhere}.post-body div:first-child{grid-column:1/-1}.post-body strong{font-weight:750;color:#e4eafb}.tags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 10px}.skill{border-radius:6px;padding:.22rem .4rem;color:#b9cdfd;background:#1c263b;font-size:.67rem;font-weight:620;line-height:1.1;overflow-wrap:anywhere}.post-actions{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:43px;border-top:1px solid var(--stroke-soft);font-size:.67rem;color:var(--muted);flex-wrap:wrap}.post-actions a,.post-actions button{height:auto;min-height:31px;text-decoration:none;color:#c1d0ff;font-size:.74rem;font-weight:760;background:transparent;border:0;padding:0 1px;display:inline-flex;gap:6px;align-items:center}.post-actions .icon{width:15px;height:15px}.post-actions a:hover,.post-actions button:hover{color:#fff}.post-note{color:#b7c7e6;line-height:1.38;overflow-wrap:anywhere}.right-rail{display:grid;gap:11px}.rail-panel{padding:13px 13px}.rail-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:7px}.rail-head h2{font-size:.9rem;line-height:1.05;letter-spacing:-.025em;margin:0}.activity-person{display:flex;align-items:center;gap:7px;margin-bottom:10px}.activity-person .avatar{width:30px;height:30px;background:#213753;color:#a0ceff}.activity-person .icon{width:17px;height:17px}.message{max-width:97%;margin:0 0 6px;border-radius:4px 11px 11px 11px;background:#1c2c48;border:1px solid #253c5e;padding:7px 8px;color:#e5efff;font-size:.72rem;line-height:1.39}.message b{color:#eaf2ff}.message.me{margin-left:auto;border-radius:11px 4px 11px 11px;background:#2a2649;border-color:#3e365b;color:#e4dcff}.when{display:block;text-align:right;font-size:.56rem;color:#a2b7db;margin-top:2px}.activity-link{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;color:#c5d2ff;margin-top:6px;text-decoration:none}.activity-link:hover{text-decoration:underline}.activity-link .icon{width:13px;height:13px}.rail-prefs{display:flex;gap:4px;flex-wrap:wrap;margin:.57rem 0}.rail-copy{font-size:.73rem;color:var(--muted);margin:.48rem 0}.flow{display:grid;gap:5px;margin:.5rem 0 0;list-style:none;padding:0}.flow li{display:grid;grid-template-columns:27px 1fr;gap:8px;align-items:start;padding:5px 0}.flow li+li{border-top:1px solid var(--stroke-soft)}.flow .flow-num{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#202c42;color:#bbcbff;font-size:.65rem;font-weight:800}.flow strong{display:block;font-size:.76rem}.flow small{display:block;color:var(--muted);font-size:.69rem;line-height:1.34}.empty{padding:13px 14px;display:grid;gap:5px}.empty-title{font-size:.86rem;font-weight:780;margin:0}.empty p{font-size:.75rem;color:var(--muted);margin:0}.empty .btn{justify-self:start;min-height:30px;margin-top:3px}.empty-preview{display:flex;gap:9px;align-items:center;justify-content:space-between}.empty-preview .btn{margin:0}.footer{display:flex;justify-content:space-between;gap:10px;padding:13px 0 25px;color:var(--dim);font-size:.67rem}.footer a{text-underline-offset:2px;font-weight:650}.bottom-nav{display:none}
+@media(min-width:1100px){.layout{grid-template-columns:205px minmax(0,1fr) 291px;gap:22px}.feed-title,.post{padding-inline:17px}.rail-panel{padding-inline:15px}}
+@media(max-width:1040px){.layout{grid-template-columns:157px minmax(0,1fr) 244px;gap:12px}.wrap{width:calc(100% - 30px)}}
+@media(max-width:850px){.layout{grid-template-columns:155px minmax(0,1fr)}.right-rail{position:static;grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{width:calc(100% - 22px)}body{padding-bottom:calc(53px + env(safe-area-inset-bottom))}.layout{grid-template-columns:minmax(0,1fr);padding-top:10px}.desktop-left{display:none}.right-rail{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr))}.topinner{height:51px;gap:8px}.topright{gap:6px}.topright .small-state{display:none}.topright .btn{min-height:33px;font-size:.72rem;padding:.3rem .45rem}.brand{font-size:1.1rem;gap:6px}.brand span:first-child{width:30px;height:30px;border-radius:9px}.brand .icon{width:17px;height:17px}.feed-title{padding:12px 12px 9px}.feed-title h1{font-size:1.29rem}.report-state{padding:10px 9px;gap:8px}.state-icon{width:30px;height:30px;border-radius:9px}.state-icon .icon{width:16px;height:16px}.state-info h2{font-size:.84rem}.state-info p{font-size:.69rem}.state-actions .btn{font-size:.68rem;padding:.35rem .45rem;min-height:30px;gap:3px}.state-actions .btn .icon{width:12px}.bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);z-index:8;bottom:0;left:0;right:0;min-height:54px;padding:3px 6px calc(3px + env(safe-area-inset-bottom));border-top:1px solid var(--stroke);background:#0e1420f5;backdrop-filter:blur(12px)}.bottom-nav button,.bottom-nav a{justify-content:center;flex-direction:column;gap:1px;padding:.22rem .13rem;min-height:43px;font-size:.63rem}.bottom-nav [aria-current=true]{color:#c1cdff;background:#1b2740}.bottom-nav .icon{width:18px;height:18px}.footer{padding-bottom:10px}.right-rail{scroll-margin-top:60px}.feed{scroll-margin-top:63px}}
+@media(max-width:360px){.wrap{width:calc(100% - 14px)}.state-info p{max-width:150px}.right-rail{grid-template-columns:1fr}.stat{padding:7px}.filter select{max-width:79px;padding-inline:3px}.topright .btn .icon{display:none}.list-meta{font-size:.62rem}.post-body{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
-</style>
-</head>
+</style></head>
 <body>
-<a class="skip" href="#main">Skip to dashboard</a>
-<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<symbol id="i-nav" viewBox="0 0 24 24"><path d="m4 11 15-6-6 15-2.5-6.5L4 11Z"/><path d="m10.5 13.5 4-4"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6m-8 0h8v8"/></symbol>
-<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M5 15v5h14v-5"/></symbol>
-<symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 12h4l2-5 3 10 2-5h5"/></symbol>
-<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
-<symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 4 8 4-8 4-8-4 8-4Zm-8 8 8 4 8-4m-16 4 8 4 8-4"/></symbol>
-<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.9 5 3.1 7.1 8 8-4.9.9-7.1 3.1-8 8-.9-4.9-3.1-7.1-8-8 4.9-.9 7.1-3 8-8Zm7 13v5m-2.5-2.5h5"/></symbol>
+<a class="skip" href="#feed">Skip to feed</a>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="m3 11 17-6-6 16-3-7-8-3Zm8 3 5-5"/></symbol>
+<symbol id="i-feed" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8m-8 4h5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 14h8"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 14-5Z"/><path d="M9 12h6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M10 6h8v8"/></symbol>
+<symbol id="i-import" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4M5 15v5h14v-5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></symbol>
-</defs>
-</svg>
-<header class="site-head">
-<div class="shell topbar">
-<a class="brand" href="#main"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-nav"/></svg></span>JobPilot</a>
-<nav class="toplinks" aria-label="Main navigation"><a href="#listings">Matches</a><a href="#workflow">How it works</a><a class="btn" href="https://github.com/MohamedAsif18/jobpilot-runner/actions/workflows/job-alerts.yml" target="_blank" rel="noopener noreferrer">Runner activity <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+</defs></svg>
+<header class="top"><div class="topinner wrap">
+<a class="brand" href="#feed"><span><svg class="icon"><use href="#i-plane"/></svg></span><span>Job<b>Pilot</b></span></a>
+<div class="topright"><span class="small-state"><span class="dot" aria-hidden="true"></span> Job search workspace</span><button class="btn import-trigger" type="button"><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg> Import</button><a class="btn primary" href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer">Private report <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+</div></header>
+<div class="layout wrap">
+<aside class="desktop-left" aria-label="Workspace shortcuts">
+<div class="account"><span class="avatar" aria-hidden="true">JP</span><div><strong>JobPilot workspace</strong><small>Job search, in one place</small></div></div>
+<nav class="left-nav" aria-label="Workspace">
+<button class="nav-feed" aria-current="true" type="button"><svg class="icon" aria-hidden="true"><use href="#i-feed"/></svg> Match feed</button>
+<button class="nav-sample" type="button"><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg> Sample feed</button>
+<a href="#activity"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Activity guide</a>
+<p class="hint">Private shortcuts</p>
+<a href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Latest search</a>
+<a href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.json" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg> Snapshot JSON</a>
+<a href="https://github.com/MohamedAsif18/jobpilot-runner/actions/workflows/job-alerts.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Runner activity</a>
+</nav>
+<div class="left-foot"><span>Public view</span><a href="#privacy">Privacy</a><a href="#how">How to apply</a></div>
+</aside>
+<main id="feed" class="feed" tabindex="-1">
+<section class="card feed-head" aria-labelledby="feed-heading">
+<div class="feed-title"><div><h1 id="feed-heading">Job feed</h1><p>Oracle DBA · Match review</p></div><span class="meta-report" id="report-time">Private account data<br>isn’t loaded here</span></div>
+<div class="tabs" role="tablist" aria-label="Feed views">
+<button type="button" class="tab" id="live-tab" role="tab" aria-selected="true" aria-controls="feed-panel"><svg class="icon" aria-hidden="true"><use href="#i-feed"/></svg> My matches</button>
+<button type="button" class="tab" id="sample-tab" role="tab" aria-selected="false" aria-controls="feed-panel" tabindex="-1"><span class="tab-demo-mark" aria-hidden="true"></span> Sample feed</button>
+</div></section>
+<section id="feed-panel" role="tabpanel" aria-labelledby="live-tab">
+<div class="card report-state" id="live-state">
+<span class="state-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="state-info"><h2 id="live-title">Your live matches are private</h2><p id="live-copy">Open the current search report on GitHub. Sign-in is required. Import a snapshot to browse cards locally.</p></div>
+<div class="state-actions"><a class="btn primary" href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer">Open report <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="subtle" href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.json" target="_blank" rel="noopener noreferrer">Get snapshot JSON ↗</a></div>
 </div>
-</header>
-<main id="main" class="shell">
-<section class="hero" aria-labelledby="hero-heading">
-<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 610 370" fill="none" preserveAspectRatio="xMidYMid slice">
-<defs><pattern id="hero-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#c5edab" stroke-opacity=".12" fill="none"/></pattern><radialGradient id="hero-fade"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="hero-mask"><rect width="610" height="370" fill="url(#hero-fade)"/></mask></defs>
-<g mask="url(#hero-mask)"><rect width="610" height="370" fill="url(#hero-grid)"/></g>
-<g stroke="#b8d9ad" stroke-opacity=".32"><circle cx="372" cy="183" r="138"/><circle cx="372" cy="183" r="102"/><circle cx="372" cy="183" r="66"/><circle cx="372" cy="183" r="30"/><path d="M372 23v320M212 183h320M257 69l231 230M257 299 488 69"/></g>
-<path d="M373 183 503 138a138 138 0 0 1-27 134l-103-89Z" fill="#d1f480" fill-opacity=".13"/>
-<path d="M273 240 341 195l55 3 44-62 34 14 62-47" stroke="#d7f78e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="#d7f78e"><circle cx="341" cy="195" r="4"/><circle cx="396" cy="198" r="4"/><circle cx="440" cy="136" r="4"/><circle cx="536" cy="103" r="5"/></g>
-<g fill="#c1e8b4" opacity=".55"><circle cx="291" cy="146" r="3"/><circle cx="411" cy="248" r="3"/><circle cx="467" cy="204" r="3"/><circle cx="349" cy="97" r="3"/></g>
-</svg></div>
-<div class="hero-copy"><p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> Career dashboard</p><h1 id="hero-heading">Less searching.<br><span>Better leads.</span></h1><p>JobPilot scans for Oracle DBA roles in the background. Review the evidence behind a match, then decide which opportunities to pursue.</p>
-<div class="actions"><a id="hero-primary" class="btn btn-main" href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer">Open private results <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="btn hero-quiet js-import" type="button"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> Import snapshot</button></div><p class="hero-privacy">Live results require GitHub sign-in. Snapshot import stays on this device, in this tab.</p></div>
-</section>
-<div class="statusbar"><span class="data-status" id="data-status">Public dashboard</span><span class="secondary-status" id="snapshot-time">No private results on this page</span></div>
-<section class="metrics" aria-label="Search activity">
-<div class="metric"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="metric-label">Sources checked</span><strong id="n-sources">—</strong></div>
-<div class="metric"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg></span><span class="metric-label">Postings scanned</span><strong id="n-postings">—</strong></div>
-<div class="metric"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="metric-label">Roles in snapshot</span><strong id="n-matches">—</strong></div>
-<div class="metric"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span><span class="metric-label">Source issues</span><strong id="n-errors">—</strong></div>
-</section>
-<div class="board">
-<section id="listings" aria-labelledby="board-heading">
-<div class="section-head"><p class="kicker">Opportunity inbox</p><h2 id="board-heading">Matched roles</h2><p>Review the job and follow its original posting to apply. Approving an alert is not a submission.</p></div>
-<div class="filters" role="search" aria-label="Filter matched roles">
-<div class="field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="hide-visually" for="q">Search title, company, location or skill</label><input type="search" id="q" placeholder="Search roles, companies or skills…" maxlength="120"></div>
-<label class="hide-visually" for="region">Filter by location</label><select id="region"><option value="">All locations</option></select>
-<label class="hide-visually" for="sort">Sort results</label><select id="sort"><option value="score">Best fit</option><option value="date">Newest first</option><option value="company">Company A–Z</option></select>
+<div class="card report-state" id="sample-state" hidden><span class="state-icon"><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg></span><div class="state-info"><h2>Sandbox · not real postings</h2><p>Try search and a sample decision. These buttons never contact anyone and reset when you reload.</p></div><span class="pill demo">Fictional</span></div>
+<section class="card stats" aria-label="Feed counts"><div class="stat"><label id="label-sources">Sources</label><strong id="stat-sources">—</strong></div><div class="stat"><label>Postings scanned</label><strong id="stat-postings">—</strong></div><div class="stat"><label>Matches</label><strong id="stat-matches">—</strong></div><div class="stat"><label>Source issues</label><strong id="stat-errors">—</strong></div></section>
+<div class="filter" role="search" aria-label="Find matches">
+<div class="field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label for="query" class="sr">Search roles, companies or skills</label><input id="query" type="search" maxlength="130" placeholder="Search jobs, companies or skills"></div>
+<label class="sr" for="loc">Location</label><select id="loc"><option value="">All locations</option></select>
+<label class="sr" for="sort">Sort</label><select id="sort"><option value="fit">Best fit</option><option value="newest">Newest first</option></select>
 </div>
-<div class="results-meta"><span id="results-count" role="status" aria-live="polite">No snapshot loaded</span><span id="filter-note">Search fit is based on posting evidence.</span></div>
-<div id="jobs" class="jobs"></div>
-<div id="empty" class="empty"><span class="empty-logo"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span><h3 id="empty-title">Your private matches stay private.</h3><p id="empty-body">Sign in to GitHub to open the latest private report. Or download the JSON snapshot from GitHub and import it here to search and sort locally.</p><a id="empty-runner" class="btn" href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer">Open private results <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a id="empty-json" class="snapshot-link" href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.json" target="_blank" rel="noopener noreferrer">Get snapshot JSON ↗</a><button id="clear" class="btn" hidden type="button">Clear filters</button></div>
-<input class="hide-visually" id="snapshot-file" type="file" accept=".json,application/json" tabindex="-1" aria-label="Select a local JobPilot snapshot">
-<p id="import-note" class="storage-line" aria-live="polite"></p>
+<div class="list-meta"><span id="visible" role="status" aria-live="polite">No snapshot imported</span><span id="score-note">Scores reflect posting evidence.</span></div>
+<div id="cards" class="cards"></div>
+<section id="empty" class="card empty">
+<div class="empty-preview"><div><h2 class="empty-title" id="empty-title">Want to see the feed in action?</h2><p id="empty-copy">Open the sample tab to try the layout with fictional jobs.</p></div><button class="btn" id="try-sample" type="button"><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg> Explore samples</button></div>
+<button class="btn" id="reset" hidden type="button">Clear filters</button></section>
+<input class="sr" id="file" type="file" accept=".json,application/json" aria-label="Select a JobPilot JSON snapshot" tabindex="-1">
+<p class="list-meta" id="upload-message" aria-live="polite"></p><span class="sr" id="decision-message" role="status"></span>
+</section></main>
+<aside id="activity" class="right-rail" aria-label="Activity and how to apply">
+<section class="card rail-panel" aria-labelledby="activity-title"><div class="rail-head"><h2 id="activity-title">Telegram activity</h2><span class="pill demo">Example</span></div>
+<div class="activity-person"><span class="avatar"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span><div><strong>JobPilot bot</strong><small>Illustration, not your chat history</small></div></div>
+<p class="message"><b>New match · 92/100</b><br>Oracle DBA · 3–4 years<br>Open the posting to review the evidence.<span class="when">Example alert</span></p>
+<p class="message me">Reviewed the alert.<span class="when">Example response</span></p>
+<a class="activity-link" href="https://github.com/MohamedAsif18/jobpilot-runner/actions/workflows/job-alerts.yml" target="_blank" rel="noopener noreferrer">Check actual runner activity <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></section>
+<section class="card rail-panel" id="how"><div class="rail-head"><h2>From alert to application</h2><span class="pill">Manual apply</span></div>
+<ol class="flow"><li><span class="flow-num">01</span><div><strong>JobPilot finds matches</strong><small>The GitHub runner searches in the background.</small></div></li><li><span class="flow-num">02</span><div><strong>Review in Telegram</strong><small>Approval or denial records your decision.</small></div></li><li><span class="flow-num">03</span><div><strong>Submit on the posting site</strong><small>Follow the job link and use the employer’s application form. No reply link needed.</small></div></li></ol>
 </section>
-<aside class="sidebar" aria-label="Workflow and privacy">
-<section class="flow" id="workflow" aria-labelledby="flow-heading"><p class="kicker">From search to next step</p><h2 id="flow-heading">How it works</h2><ol>
-<li><span class="step">01</span><div><strong>Automatic search</strong><p>The private runner scans employer feeds in the background. This tab doesn’t need to stay open.</p></div></li>
-<li><span class="step">02</span><div><strong>Review in Telegram</strong><p>Read why a posting matched, then approve or deny the individual alert.</p></div></li>
-<li><span class="step">03</span><div><strong>Apply on the employer site</strong><p>Open the posting and submit there. No link reply is needed, and nothing is submitted automatically.</p></div></li>
-</ol></section>
-<div class="side-note"><strong>Private by design</strong><p>The public page doesn’t read your GitHub account or Telegram history. The <a href="https://github.com/MohamedAsif18/jobpilot-runner/actions/workflows/job-alerts.yml" target="_blank" rel="noopener noreferrer">private runner</a> requires GitHub access. Anything you import is read locally.</p></div>
+<section class="card rail-panel" id="privacy"><div class="rail-head"><h2>Privacy</h2><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></div>
+<p class="rail-copy">The public page has no access to your GitHub or Telegram data. A snapshot is read in this tab and is never uploaded.</p></section>
 </aside></div>
-<footer class="foot"><span class="mini">JobPilot</span><span>Job details and application requirements come from the original posting.</span><a href="https://github.com/MohamedAsif18/jobpilot-runner/actions/workflows/job-alerts.yml" target="_blank" rel="noopener noreferrer">Runner settings &amp; activity</a></footer>
-</main>
+<footer class="wrap footer"><span>JobPilot · Automatic discovery, manual applications</span><a href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer">Private report ↗</a></footer>
+<nav class="bottom-nav" aria-label="Mobile navigation">
+<button class="nav-feed" type="button" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#i-feed"/></svg> Feed</button>
+<button class="nav-sample" type="button"><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg> Samples</button>
+<a href="#activity"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Activity</a>
+<a href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Report</a>
+</nav>
 <script>
 "use strict";
 const DATA = /* JOBPILOT_DATA_START */ null /* JOBPILOT_DATA_END */;
-const byId = id => document.getElementById(id);
-const q = byId("q"), area = byId("region"), sort = byId("sort"), jobs = byId("jobs");
-const format = new Intl.NumberFormat();
-const presentDate = new Intl.DateTimeFormat(undefined,{year:"numeric",month:"short",day:"numeric"});
-const presentTime = new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"});
-const bounded = (value, max=350) => typeof value === "string" ? value.trim().slice(0,max) : "";
-const cleanN = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
-const localDate = value => {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}(?:T|\s|$)/.test(value)) return null;
-  const d = new Date(value.length === 10 ? value + "T12:00:00Z" : value);
-  return Number.isFinite(d.valueOf()) ? d : null;
-};
-function employerURL(value) {
-  try {
-    const u = new URL(value);
-    if(u.protocol !== "https:" || u.username || u.password || !u.hostname.includes(".") || u.hostname === "localhost") return null;
-    return u;
-  } catch (_) { return null; }
+const TEST = [
+ {title:"Oracle Database Administrator",company:"Northbyte Labs",location:"Bengaluru, India",experience:"3–4 years",score:92,skills:["Oracle 19c","RMAN","Data Guard"],visa_evidence:"India-based role. The foreign sponsorship filter does not apply.",salary:"Not listed in this sample"},
+ {title:"Oracle DBA · Cloud & Recovery",company:"Aster Point Systems",location:"Dubai, UAE",experience:"4 years",score:88,skills:["OCI","Oracle RAC","RMAN"],visa_evidence:"Fictional example: the employer states that it sponsors a work visa.",salary:"Not listed in this sample"},
+ {title:"Database Operations Engineer",company:"Fernbruck Cloud",location:"Berlin, Germany",experience:"3–5 years",score:84,skills:["Oracle Database","Linux","Performance tuning"],visa_evidence:"Fictional example: explicit sponsorship statement.",salary:"Not listed in this sample"}
+];
+const el=id=>document.getElementById(id), query=el("query"), loc=el("loc"), sort=el("sort"), cards=el("cards"), file=el("file");
+const tabs=[el("live-tab"),el("sample-tab")], decisions=new Map();
+const timeFmt=new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"});
+const dateFmt=new Intl.DateTimeFormat(undefined,{dateStyle:"medium"});
+const numberFmt=new Intl.NumberFormat();
+let mode="live",live=null,sequence=0;
+const value=(v,n=500)=>typeof v==="string"?v.trim().slice(0,n):"";
+const positive=v=>Number.isSafeInteger(v)&&v>=0?v:null;
+const date=v=>{if(typeof v!=="string"||!(/^\d{4}-\d{2}-\d{2}(?:$|T|\s)/).test(v))return null;const d=new Date(v.length===10?v+"T12:00:00":v);return Number.isFinite(+d)?d:null;};
+function webURL(v){
+  try { const u=new URL(v);return u.protocol==="https:"&&!u.username&&!u.password&&/^[a-z0-9.-]+\.[a-z][a-z0-9-]+$/i.test(u.hostname)&&!/(?:^|\.)(?:local|test|example|invalid|internal|localhost)$/i.test(u.hostname)?u:null; }
+  catch(_){return null;}
 }
-function node(tag, klass, content) {
-  const e = document.createElement(tag);
-  if (klass) e.className = klass;
-  if (content !== undefined) e.textContent = content;
-  return e;
-}
-function offsite(url, title, klass) {
-  const a = node("a",klass,title);
-  a.href=url.href; a.target="_blank"; a.rel="noopener noreferrer";
-  return a;
-}
-function statusTag(value) {
-  return ({offered:["Alert sent","good"],approved_needs_you:["Approved · apply manually","warn"],denied:["Denied",""],expired:["Expired",""],delivery_unknown:["Delivery unverified","warn"],delivery_pending:["Delivery pending",""],eligible:["Meets search rules","good"],applied:["Application recorded",""]})[value] || null;
-}
-const codeGroups = {IN:"India",AE:"Dubai",CH:"Switzerland",DE:"Germany",PT:"Portugal",FR:"France",ES:"Spain",PL:"Poland",RO:"Romania",GB:"United Kingdom",NL:"Netherlands",IE:"Ireland",AT:"Austria",BE:"Belgium",SE:"Sweden",DK:"Denmark",FI:"Finland",NO:"Norway",IT:"Italy",CZ:"Czechia",EE:"Estonia",HU:"Hungary"};
-function locationGroup(location, rawRegion) {
-  const region = bounded(rawRegion,3).toUpperCase();
-  if (Object.prototype.hasOwnProperty.call(codeGroups,region)) return codeGroups[region];
-  const pieces = location.split(",").map(x=>x.trim()).filter(Boolean);
-  const last = (pieces[pieces.length-1] || "").toUpperCase();
-  if(Object.prototype.hasOwnProperty.call(codeGroups,last)) return codeGroups[last];
-  for(const [needle,group] of [["dubai","Dubai"],["switzerland","Switzerland"],["germany","Germany"],["india","India"]]) {
-    if(location.toLowerCase().split(/[\s,()/–-]+/).includes(needle)) return group;
-  }
-  return pieces.length > 1 ? pieces[pieces.length-1] : location || "Not specified";
-}
+function node(tag,clazz,text){const x=document.createElement(tag);if(clazz)x.className=clazz;if(text!==undefined)x.textContent=text;return x;}
+function ext(u,text){const a=node("a","",text);a.href=u.href;a.rel="noopener noreferrer";a.target="_blank";return a;}
+const locations={in:"India",ae:"Dubai / UAE",ch:"Switzerland",de:"Germany",fr:"France",pt:"Portugal",es:"Spain",pl:"Poland",ro:"Romania",it:"Italy",nl:"Netherlands",gb:"United Kingdom",uk:"United Kingdom",ie:"Ireland",be:"Belgium",gr:"Greece",at:"Austria",no:"Norway",se:"Sweden",dk:"Denmark",fi:"Finland",cz:"Czechia",sk:"Slovakia",ua:"Ukraine",hr:"Croatia",hu:"Hungary",tr:"Türkiye"};
+function country(location,region){const final=(location.split(",").pop()||"").trim();return locations[value(region,3).toLowerCase()]||locations[final.toLowerCase()]||final||"Location not listed";}
 function sanitize(data) {
-  if(!data || typeof data!=="object" || !Array.isArray(data.listings)) throw new Error("This file does not contain a JobPilot listings snapshot.");
-  const records = data.listings.slice(0,800).flatMap(row => {
-    if (!row || typeof row!=="object" || !bounded(row.title,240)) return [];
-    const location=bounded(row.location,170), score=cleanN(row.score);
-    return [{title:bounded(row.title,240),company:bounded(row.company,140)||"Employer not listed",location:location||"Location not listed",group:locationGroup(location,row.region),url:employerURL(row.url),experience:bounded(row.experience,160),date:localDate(row.listed_at),visa:bounded(row.visa_evidence,330),score:score!==null&&score<=100?score:null,skills:Array.isArray(row.skills)?row.skills.slice(0,10).map(v=>bounded(v,44)).filter(Boolean):[],salary:bounded(row.salary,150),status:bounded(row.status,60)}];
+  if(!data||typeof data!=="object"||!Array.isArray(data.listings)) throw new Error("Choose a JobPilot snapshot with a listings array.");
+  const records=data.listings.slice(0,750).flatMap((r,i)=>{
+    if(!r||typeof r!=="object"||!value(r.title,240))return [];
+    const title=value(r.title,240), location=value(r.location,150), score=positive(r.score);
+    return [{key:i,title,company:value(r.company,145)||"Employer not listed",location:location||"Location not listed",group:country(location,r.region),url:webURL(r.url),score:score!==null&&score<=100?score:null,evidence:value(r.visa_evidence,350),experience:value(r.experience,140),salary:value(r.salary,140),skills:Array.isArray(r.skills)?r.skills.slice(0,12).map(s=>value(s,48)).filter(Boolean):[],listed:date(r.listed_at),status:value(r.status,50)}];
   });
-  return {records,coverage:data.coverage&&typeof data.coverage==="object"?data.coverage:{},generated:localDate(data.generated_at)};
+  return {records,coverage:data.coverage&&typeof data.coverage==="object"?data.coverage:{},when:date(data.generated_at)};
 }
-let model=null;
-function attachData(data, isImport=false) {
-  model=sanitize(data);
-  for(const [id,value] of [["n-sources",model.coverage.feeds],["n-postings",model.coverage.postings],["n-matches",model.records.length],["n-errors",model.coverage.source_errors]]) byId(id).textContent=cleanN(value)===null?"—":format.format(value);
-  byId("data-status").textContent=isImport?"Local snapshot":"Private snapshot";
-  byId("snapshot-time").textContent=model.generated?"Updated "+presentTime.format(model.generated):"Snapshot timestamp not provided";
-  q.value="";sort.value="score";
-  area.replaceChildren(new Option("All locations",""));
-  for(const group of [...new Set(model.records.map(job=>job.group))].sort()) area.add(new Option(group,group));
+const sample=sanitize({listings:TEST});
+const knownStatus=new Map([["offered",["Alert sent",""]],["approved_needs_you",["Approved · Apply manually","warn"]],["denied",["Denied","warn"]],["expired",["Expired",""]],["delivery_unknown",["Delivery unverified","warn"]],["eligible",["Meets filter","good"]],["applied",["Application recorded","good"]]]);
+function postCard(job){
+  const c=node("article","card post"), t=node("div","post-top"), detail=node("div"), pill=job.score!==null?node("span","pill good",job.score+"/100"):null;
+  t.append(node("span","company-avatar",job.company.split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join("").toUpperCase()));
+  const h=node("h2","post-title",job.title);detail.append(h);
+  const sub=node("p","post-sub");sub.append(node("b","",job.company),document.createTextNode(" · "+job.location));detail.append(sub);
+  t.append(detail);if(pill)t.append(pill);c.append(t);
+  const tags=node("div","tags");if(mode==="sample"){tags.append(node("span","pill demo","Fictional job"));}else{const status=knownStatus.get(job.status);if(status)tags.append(node("span","pill "+status[1],status[0]));}
+  for(const skill of job.skills) tags.append(node("span","skill",skill));if(tags.childElementCount)c.append(tags);
+  const body=node("div","post-body");
+  for(const [field,info] of [["Visa",job.evidence||"Not stated"],["Experience",job.experience||"Not stated"],["Pay",job.salary||"Not stated"]]){
+    const row=node("div");row.append(node("strong","",field+": "),document.createTextNode(info));body.append(row);
+  }
+  c.append(body);
+  const a=node("div","post-actions");
+  if(mode==="sample"){
+    const d=decisions.get(job.key);
+    if(d){a.append(node("span","post-note",d==="approve"?"Sample approved. Nothing was sent.":"Sample denied. Nothing was sent."));const undo=node("button","","Undo sample decision");undo.type="button";undo.addEventListener("click",()=>take(job.key,null));a.append(undo);}
+    else{
+      const yes=node("button","","Approve sample"),no=node("button","","Deny sample");yes.type=no.type="button";
+      yes.addEventListener("click",()=>take(job.key,"approve"));no.addEventListener("click",()=>take(job.key,"deny"));
+      a.append(yes,no);
+    }
+  }else{
+    a.append(node("span","post-note",job.listed?"Feed date: "+dateFmt.format(job.listed):"Feed date not stated"));
+    if(job.url)a.append(ext(job.url,"Open posting ↗"));
+    else a.append(node("span","post-note","No valid posting link"));
+  }
+  c.append(a);return c;
+}
+function take(key,next){
+  if(next)decisions.set(key,next);else decisions.delete(key);
+  el("decision-message").textContent=!next?"Sample decision cleared.":next==="approve"?"Sample approved. Nothing was sent.":"Sample denied. Nothing was sent.";
+  const index=[...cards.children].findIndex(c=>String(key)===c.getAttribute("data-key"));
   render();
+  if(index>=0)cards.children[index]?.querySelector("button")?.focus();
 }
-function jobCard(job) {
-  const card=node("article","job"), top=node("div","job-top"), glyph=node("span","glyph",Array.from(job.company)[0].toUpperCase());
-  glyph.setAttribute("aria-hidden","true");top.append(glyph);
-  const info=node("div"), h=node("h3");
-  if(job.url) h.append(offsite(job.url,job.title)); else h.textContent=job.title;
-  info.append(h,node("p","job-company",job.company+" · "+job.location));top.append(info);
-  if(job.score!==null) top.append(node("span","score",job.score+"/100 fit"));
-  card.append(top);
-  const skills=node("ul","tags"); skills.setAttribute("aria-label","Status and skills");
-  const status=statusTag(job.status);if(status) skills.append(node("li","pill "+status[1],status[0]));
-  for(const skill of job.skills) skills.append(node("li","pill",skill));
-  if(skills.childElementCount) card.append(skills);
-  const data=node("dl","job-info");
-  const fields=[["Experience",job.experience||"Not stated"],["Visa evidence",job.visa||"Not stated"],["Pay",job.salary||"Not stated"],["Feed date",job.date?presentDate.format(job.date):"Not stated"]];
-  for(const [label,text] of fields) {const d=node("div");d.append(node("dt","",label),node("dd","",text));data.append(d);}
-  card.append(data);
-  const footer=node("div","job-footer");
-  if(job.url){footer.append(node("span","","Apply on the posting site"),offsite(job.url,"Open posting ↗","btn"));}else{footer.append(node("span","","No secure posting link in this snapshot"));}
-  card.append(footer);
-  return card;
+const statIds=["stat-sources","stat-postings","stat-matches","stat-errors"];
+function updateStats(m){
+  const values=mode==="sample"?[null,null,sample.records.length,null]:m?[m.coverage.feeds,m.coverage.postings,m.records.length,m.coverage.source_errors]:[];
+  for(let i=0;i<statIds.length;i++){const n=positive(values[i]);el(statIds[i]).textContent=n===null?"—":numberFmt.format(n);}
 }
-function render() {
-  jobs.replaceChildren();const empty=byId("empty"), reset=byId("clear"), go=byId("empty-runner"), jsonLink=byId("empty-json");
-  reset.hidden=true;go.hidden=true;jsonLink.hidden=true;
-  if(!model) {
-    byId("results-count").textContent="No snapshot loaded";
-    byId("empty-title").textContent="Your private matches stay private.";
-    byId("empty-body").textContent="Sign in to GitHub to open the latest private report. Or download the JSON snapshot from GitHub and import it here to search and sort locally.";
-    empty.hidden=false;go.hidden=false;jsonLink.hidden=false;return;
-  }
-  const needle=q.value.trim().toLowerCase(), group=area.value;
-  const visible=model.records.filter(job=>(!group||job.group===group)&&(!needle||[job.title,job.company,job.location,job.visa,...job.skills].join(" ").toLowerCase().includes(needle)));
-  visible.sort((a,b)=>sort.value==="date" ? (b.date?.valueOf()||0)-(a.date?.valueOf()||0) : sort.value==="company" ? a.company.localeCompare(b.company) : (b.score??-1)-(a.score??-1));
-  byId("results-count").textContent=visible.length+" of "+model.records.length+" "+(model.records.length===1?"role":"roles");
-  empty.hidden=visible.length>0;
-  if(!visible.length) {
-    const filtered=Boolean(needle||group);
-    byId("empty-title").textContent=filtered?"No roles match those filters.":"No matching roles in this snapshot.";
-    byId("empty-body").textContent=filtered?"Try a different search term or choose all locations.":"The search only surfaces roles that clear its criteria. You can see the runner’s scan history without loosening your filters.";
-    reset.hidden=!filtered;go.hidden=filtered;jsonLink.hidden=filtered;
-  }
-  const fragment=document.createDocumentFragment();
-  for(const job of visible) fragment.append(jobCard(job));
-  jobs.append(fragment);
+function setMode(next,move=false){
+  if(next!==mode){mode=next;query.value="";sort.value="fit";}
+  const m=mode==="sample"?sample:live;
+  tabs.forEach((t,i)=>{const active=(i===1)===(mode==="sample");t.setAttribute("aria-selected",String(active));t.tabIndex=active?0:-1;});
+  el("feed-panel").setAttribute("aria-labelledby",mode==="sample"?"sample-tab":"live-tab");
+  for(const name of ["feed","sample"])for(const n of document.querySelectorAll(".nav-"+name)){const isCurrent=(name==="sample")===(mode==="sample"); if(isCurrent)n.setAttribute("aria-current","true");else n.removeAttribute("aria-current");}
+  el("live-state").hidden=mode==="sample";el("sample-state").hidden=mode!=="sample";
+  el("report-time").textContent=mode==="sample"?"Fictional sample only":live?.when?"Snapshot · "+timeFmt.format(live.when):live?"Local snapshot loaded":"Private account data isn’t loaded here";
+  el("live-title").textContent=live?"Local snapshot loaded":"Your live matches are private";
+  el("live-copy").textContent=live?"You’re browsing a copy in this tab. Open the private report for the current run.":"Open the current search report on GitHub. Sign-in is required. Import a snapshot to browse cards locally.";
+  const old=loc.value;loc.replaceChildren(new Option("All locations",""));
+  for(const place of [...new Set((m?.records||[]).map(j=>j.group))].sort())loc.add(new Option(place,place));
+  if([...loc.options].some(o=>o.value===old))loc.value=old;
+  updateStats(m);render();
+  if(move){el("feed").scrollIntoView({block:"start"});el("feed").focus({preventScroll:true});}
 }
-q.addEventListener("input",render);area.addEventListener("change",render);sort.addEventListener("change",render);
-byId("clear").addEventListener("click",()=>{q.value="";area.value="";render();q.focus();});
-const input=byId("snapshot-file");
-for(const btn of document.querySelectorAll(".js-import")) btn.addEventListener("click",()=>input.click());
-input.addEventListener("change",async()=>{
-  const file=input.files[0];if(!file) return;
-  const note=byId("import-note");
+function render(){
+  const m=mode==="sample"?sample:live, q=query.value.trim().toLowerCase(), selected=loc.value;
+  const records=(m?.records||[]).filter(j=>(!selected||selected===j.group)&&(!q||[j.title,j.company,j.location,j.evidence,...j.skills].join(" ").toLowerCase().includes(q)));
+  records.sort((a,b)=>sort.value==="newest"?Number(b.listed||0)-Number(a.listed||0):(b.score??-1)-(a.score??-1));
+  const frag=document.createDocumentFragment();
+  for(const j of records){const card=postCard(j);card.setAttribute("data-key",String(j.key));frag.append(card);}
+  cards.replaceChildren(frag);
+  const has=records.length>0, filtered=!!(q||selected);
+  el("visible").textContent=m?records.length+" of "+m.records.length+(mode==="sample"?" fictional jobs":" matches"):"No snapshot imported";
+  el("score-note").textContent=mode==="sample"?"Demo actions only.":"Scores reflect posting evidence.";
+  el("empty").hidden=has;el("try-sample").hidden=has||!!m;el("reset").hidden=has||!m||!filtered;
+  el("empty-title").textContent=!m?"Want to see the feed in action?":filtered?"No results for these filters.":"No matches in this snapshot.";
+  el("empty-copy").textContent=!m?"Try the sample feed with fictional jobs.":filtered?"Clear the filters or search for a different role.":"Check the private runner for the latest scan and coverage details.";
+}
+for(const [i,t] of tabs.entries()) {
+  t.addEventListener("click",()=>{loc.value="";setMode(i===1?"sample":"live");});
+  t.addEventListener("keydown",e=>{let j;if(e.key==="ArrowLeft"||e.key==="ArrowRight")j=1-i;else if(e.key==="Home")j=0;else if(e.key==="End")j=1;else return;e.preventDefault();loc.value="";setMode(j===1?"sample":"live");tabs[j].focus();});
+}
+for(const button of document.querySelectorAll(".nav-feed"))button.addEventListener("click",()=>{loc.value="";setMode("live",true);});
+for(const button of document.querySelectorAll(".nav-sample"))button.addEventListener("click",()=>{loc.value="";setMode("sample",true);});
+for(const button of document.querySelectorAll(".import-trigger"))button.addEventListener("click",()=>file.click());
+el("try-sample").addEventListener("click",()=>{setMode("sample");tabs[1].focus();});
+for(const [field,event] of [[query,"input"],[loc,"change"],[sort,"change"]]) field.addEventListener(event,render);
+el("reset").addEventListener("click",()=>{query.value="";loc.value="";render();query.focus();});
+file.addEventListener("change",async()=>{
+  const selected=file.files[0];if(!selected)return;const ticket=++sequence;
   try{
-    if(file.size>2_000_000) throw new Error("This snapshot is too large. Choose a JobPilot JSON file under 2 MB.");
-    attachData(JSON.parse(await file.text()),true);
-    note.textContent="Snapshot loaded. Nothing was uploaded.";
-  }catch(error){
-    note.textContent=error instanceof SyntaxError?"This isn’t valid JSON. Choose the JobPilot snapshot file.":error.message;
-  }finally{ input.value=""; }
+    if(selected.size>2_000_000)throw new Error("Choose a snapshot smaller than 2 MB.");
+    const data=sanitize(JSON.parse(await selected.text()));if(ticket!==sequence)return;
+    live=data;loc.value="";query.value="";setMode("live",true);
+    el("upload-message").textContent="Snapshot loaded in this tab. Nothing was uploaded.";
+  }catch(err){if(ticket===sequence)el("upload-message").textContent=err instanceof SyntaxError?"This file isn’t valid JSON. Choose a JobPilot snapshot.":err.message;}
+  finally{if(ticket===sequence)file.value="";}
 });
-try{ if(DATA) attachData(DATA); else render(); }catch(_){render();byId("import-note").textContent="This snapshot could not be shown. Check the private runner for the latest report.";}
+try{if(DATA)live=sanitize(DATA);}catch(_){el("upload-message").textContent="Snapshot not recognized. You can still open the private report.";}
+setMode("live");
 </script>
 </body></html>
