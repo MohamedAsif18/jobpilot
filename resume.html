@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer"><title>JobPilot • Résumé studio</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-VoE+7XR1k6WcRDmF1mF8kJCFRK8HSjk3kTmZlQ4I9ik='; worker-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'"><title>JobPilot • Résumé studio</title>
 <style>
-:root{--bg:#0b0e15;--panel:#121722;--alt:#171e2d;--stroke:#2a3448;--ink:#f0f4fc;--muted:#aab8cf;--blue:#a9b8ff;--mint:#86e5bf;--warn:#edc783;--max:1140px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}*,::before,::after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}a{color:inherit;text-underline-offset:3px}input,button,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}.top{position:sticky;top:0;z-index:3;background:#0d111af5;border-bottom:1px solid #222b3b;backdrop-filter:blur(12px)}.top-inner{height:60px;display:flex;justify-content:space-between;gap:8px;align-items:center}.brand{display:inline-flex;align-items:center;gap:9px;font-weight:820;letter-spacing:-.05em;text-decoration:none;font-size:1.23rem}.brand strong{color:var(--blue)}.brand-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#becaff,#859aff);color:#172142}.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.top-tools{display:flex;gap:7px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;border-radius:9px;border:1px solid #3c4860;background:#222c40;padding:.34rem .7rem;color:#e5ecff;font-size:.77rem;font-weight:750;text-decoration:none;white-space:nowrap}.btn:hover:not(:disabled){background:#303e5b}.btn.main{color:#151f3c;background:var(--blue);border-color:var(--blue)}.btn.main:hover:not(:disabled){background:#c8d1ff}.btn.subtle{background:transparent;color:#bdcae1;border-color:#344056}.btn.danger{color:#ffc6c8}.btn .icon{width:15px;height:15px}.skip{position:fixed;z-index:10;left:9px;top:9px;transform:translateY(-130%);padding:.55rem .8rem;background:var(--alt);border-radius:8px}.skip:focus{transform:none}.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:21px 0 13px}.eyebrow{margin:0 0 .25rem;color:var(--blue);font-size:.67rem;font-weight:820;letter-spacing:.123em;text-transform:uppercase}.mast h1{font-size:clamp(1.77rem,4vw,2.72rem);line-height:1.08;letter-spacing:-.064em;margin:0 0 .3rem}.mast p:not(.eyebrow){font-size:.83rem;color:var(--muted);margin:0;max-width:600px}.chip{display:inline-flex;align-items:center;gap:6px;min-height:23px;border-radius:40px;background:#1e3441;color:#a5ecd3;border:1px solid #36544f;font-size:.67rem;font-weight:760;padding:.22rem .51rem;white-space:nowrap}.chip .icon{width:13px;height:13px}.target{display:flex;align-items:center;justify-content:space-between;gap:13px;background:linear-gradient(135deg,#192642,#151b2c);border:1px solid #344669;border-radius:12px;padding:10px 12px;margin-bottom:13px}.target h2{font-size:.88rem;letter-spacing:-.016em;margin:1px 0 2px;overflow-wrap:anywhere}.target p{margin:0;color:#abbadb;font-size:.73rem;overflow-wrap:anywhere}.grid{display:grid;gap:12px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:start}.stack{display:grid;gap:12px;min-width:0}.card{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;padding:13px;min-width:0}.card-header{display:flex;align-items:start;justify-content:space-between;gap:8px;margin-bottom:6px}.card-header h2{font-size:1rem;line-height:1.2;letter-spacing:-.023em;margin:0}.card-header p,.note{font-size:.74rem;color:var(--muted);margin:3px 0 0}.lab{display:flex;align-items:center;gap:7px}.step{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#283756;color:#d1ddff;font-size:.66rem;font-weight:850;flex:none}.card label{font-weight:720;font-size:.75rem;display:block;margin:7px 0 3px}.card input:not([type=file]),.card textarea{width:100%;background:#0d131f;border:1px solid #38465d;border-radius:9px;padding:.48rem .56rem;font-size:.79rem;line-height:1.46;min-width:0}.card textarea{resize:vertical;min-height:103px}.card textarea::placeholder,.card input::placeholder{color:#8e9fb8}.card textarea.master{min-height:200px}.card textarea.draft{min-height:323px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.77rem;tab-size:4}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:7px 0 0}.banner{display:flex;justify-content:space-between;align-items:center;gap:9px;background:#19253b;border:1px solid #344664;border-radius:12px;padding:10px 12px}.banner strong{display:block;font-size:.8rem;line-height:1.2}.banner p{margin:2px 0 0;color:#b7c6df;font-size:.71rem}.summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:7px}.scorebox{background:#171f2e;border:1px solid #2a394e;border-radius:9px;padding:7px 8px;min-width:0}.scorebox strong{display:block;color:#dfe8fb;font-size:.75rem;line-height:1.2}.scorebox ul{margin:5px 0 0;padding:0;list-style:none;display:grid;gap:5px}.scorebox li,.small-info{overflow-wrap:anywhere;font-size:.7rem;color:var(--muted);line-height:1.36}.scorebox li b{font-size:.73rem;color:var(--mint)}.scorebox.was-missing li b{color:var(--warn)}.scorebox li span{display:block;margin-top:2px}.overall{font-size:.74rem;line-height:1.4;color:var(--muted);margin:7px 0 0}.privacy-note{margin:11px 0 16px;border-top:1px solid #29334a;padding-top:9px;color:var(--muted);font-size:.73rem}.status{color:#c7d2ef;font-size:.72rem;margin:5px 0 0}.status.error{color:#ffbdc1}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.print-only{display:none}
+:root{--bg:#0b0e15;--panel:#121722;--alt:#171e2d;--stroke:#2a3448;--ink:#f0f4fc;--muted:#aab8cf;--blue:#a9b8ff;--mint:#86e5bf;--warn:#edc783;--max:1140px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}*,::before,::after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}a{color:inherit;text-underline-offset:3px}input,button,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}.top{position:sticky;top:0;z-index:3;background:#0d111af5;border-bottom:1px solid #222b3b;backdrop-filter:blur(12px)}.top-inner{height:60px;display:flex;justify-content:space-between;gap:8px;align-items:center}.brand{display:inline-flex;align-items:center;gap:9px;font-weight:820;letter-spacing:-.05em;text-decoration:none;font-size:1.23rem}.brand strong{color:var(--blue)}.brand-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#becaff,#859aff);color:#172142}.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.top-tools{display:flex;gap:7px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;border-radius:9px;border:1px solid #3c4860;background:#222c40;padding:.34rem .7rem;color:#e5ecff;font-size:.77rem;font-weight:750;text-decoration:none;white-space:nowrap}.btn:hover:not(:disabled){background:#303e5b}.btn.main{color:#151f3c;background:var(--blue);border-color:var(--blue)}.btn.main:hover:not(:disabled){background:#c8d1ff}.btn.subtle{background:transparent;color:#bdcae1;border-color:#344056}.btn.danger{color:#ffc6c8}.btn .icon{width:15px;height:15px}.skip{position:fixed;z-index:10;left:9px;top:9px;transform:translateY(-130%);padding:.55rem .8rem;background:var(--alt);border-radius:8px}.skip:focus{transform:none}.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:21px 0 13px}.eyebrow{margin:0 0 .25rem;color:var(--blue);font-size:.67rem;font-weight:820;letter-spacing:.123em;text-transform:uppercase}.mast h1{font-size:clamp(1.77rem,4vw,2.72rem);line-height:1.08;letter-spacing:-.064em;margin:0 0 .3rem}.mast p:not(.eyebrow){font-size:.83rem;color:var(--muted);margin:0;max-width:600px}.chip{display:inline-flex;align-items:center;gap:6px;min-height:23px;border-radius:40px;background:#1e3441;color:#a5ecd3;border:1px solid #36544f;font-size:.67rem;font-weight:760;padding:.22rem .51rem;white-space:nowrap}.chip .icon{width:13px;height:13px}.target{display:flex;align-items:center;justify-content:space-between;gap:13px;background:linear-gradient(135deg,#192642,#151b2c);border:1px solid #344669;border-radius:12px;padding:10px 12px;margin-bottom:13px}.target h2{font-size:.88rem;letter-spacing:-.016em;margin:1px 0 2px;overflow-wrap:anywhere}.target p{margin:0;color:#abbadb;font-size:.73rem;overflow-wrap:anywhere}.grid{display:grid;gap:12px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:start}.stack{display:grid;gap:12px;min-width:0}.card{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;padding:13px;min-width:0}.card-header{display:flex;align-items:start;justify-content:space-between;gap:8px;margin-bottom:6px}.card-header h2{font-size:1rem;line-height:1.2;letter-spacing:-.023em;margin:0}.card-header p,.note{font-size:.74rem;color:var(--muted);margin:3px 0 0}.lab{display:flex;align-items:center;gap:7px}.step{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#283756;color:#d1ddff;font-size:.66rem;font-weight:850;flex:none}.card label{font-weight:720;font-size:.75rem;display:block;margin:7px 0 3px}.card input:not([type=file]),.card textarea{width:100%;background:#0d131f;border:1px solid #38465d;border-radius:9px;padding:.48rem .56rem;font-size:.79rem;line-height:1.46;min-width:0}.card textarea{resize:vertical;min-height:103px}.card textarea::placeholder,.card input::placeholder{color:#8e9fb8}.card textarea.master{min-height:200px}.card textarea.draft{min-height:323px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.77rem;tab-size:4}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:7px 0 0}.banner{display:flex;justify-content:space-between;align-items:center;gap:9px;background:#19253b;border:1px solid #344664;border-radius:12px;padding:10px 12px}.banner strong{display:block;font-size:.8rem;line-height:1.2}.banner p{margin:2px 0 0;color:#b7c6df;font-size:.71rem}.summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:7px}.scorebox{background:#171f2e;border:1px solid #2a394e;border-radius:9px;padding:7px 8px;min-width:0}.scorebox strong{display:block;color:#dfe8fb;font-size:.75rem;line-height:1.2}.scorebox ul{margin:5px 0 0;padding:0;list-style:none;display:grid;gap:5px}.scorebox li,.small-info{overflow-wrap:anywhere;font-size:.7rem;color:var(--muted);line-height:1.36}.scorebox li b{font-size:.73rem;color:var(--mint)}.scorebox.was-missing li b{color:var(--warn)}.scorebox li span{display:block;margin-top:2px}.overall{font-size:.74rem;line-height:1.4;color:var(--muted);margin:7px 0 0}.privacy-note{margin:11px 0 16px;border-top:1px solid #29334a;padding-top:9px;color:var(--muted);font-size:.73rem}.status{color:#c7d2ef;font-size:.72rem;margin:5px 0 0}.status.error{color:#ffbdc1}.card label.remember{display:flex;align-items:flex-start;gap:8px;line-height:1.32;font-size:.75rem;margin:7px 0 0;color:#dce5f7}.card label.remember input{width:auto;min-width:15px;height:15px;margin:2px 0 0;padding:0;accent-color:var(--blue)}.remember small{display:block;color:var(--muted);font-weight:460;margin-top:2px}.help-text{margin:4px 0 0;color:var(--muted);font-size:.71rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.print-only{display:none}
 @media(max-width:690px){.wrap{width:calc(100% - 22px)}.top-inner{height:51px}.brand{font-size:1.1rem}.brand-icon{width:29px;height:29px}.top-tools .chip{display:none}.mast{margin-top:13px}.grid{grid-template-columns:minmax(0,1fr)}.field-row{gap:5px}.card{padding:11px}.btn{min-height:34px;font-size:.72rem}.mast .chip{display:none}.target{padding:8px 9px}.card textarea.master,.card textarea.draft{min-height:164px}}
 @media(max-width:365px){.field-row,.summary{grid-template-columns:minmax(0,1fr)}.target{align-items:flex-start}.target .btn{white-space:normal}}
 @media print{@page{margin:16mm 17mm}html,body{color:#111!important;background:#fff!important}body>*:not(.print-only){display:none!important}.print-only{display:block!important;max-width:100%;margin:0;padding:0;color:#111;background:#fff;font:10.7pt/1.35 Arial,Helvetica,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}.print-only p{margin:0;min-height:1.34em;orphans:2;widows:2}.print-only .heading-line{font-weight:700;break-after:avoid}.print-only .first-line{font-size:13pt;font-weight:700;break-after:avoid}}
+
+:root{--bg:#f5f7fb;--panel:#fff;--alt:#edf2fc;--stroke:#dae3f3;--ink:#1c2b45;--muted:#50617b;--blue:#355ccd;--mint:#156049;--warn:#874d13;background:var(--bg)}
+body{background:radial-gradient(ellipse at 5% 0,#e6edff 0%,transparent 34rem),var(--bg)}
+.top{background:#ffffffed;border-color:#dbe4f0}.brand-icon{background:linear-gradient(145deg,#365eda,#6786ed);color:#fff}.brand strong{color:#355ccd}.btn{background:#e9efff;color:#294baf;border-color:#cad7fb}.btn:hover:not(:disabled){background:#dce6ff}.btn.main{color:#fff;background:#365dcb;border-color:#365dcb}.btn.main:hover:not(:disabled){background:#254cad}.btn.subtle{color:#3e5479;background:#f6f8fd;border-color:#d7e0f0}.btn.danger{color:#a42b40}.target{background:linear-gradient(125deg,#e9f0ff,#fbfcff);border-color:#cbd9ff}.target p{color:#475f92}.eyebrow{color:#3659b3}.chip{background:#e4f6ef;border-color:#c1e8d8;color:#126149}.card{box-shadow:0 8px 25px #193e7510}.card input:not([type=file]),.card textarea{color:var(--ink);background:#f9fbff;border-color:#d0dbed}.card input::placeholder,.card textarea::placeholder{color:#647590}.step{background:#e7eeff;color:#3155b2}.banner{background:#eaf1ff;border-color:#ccdafc}.banner p{color:#4d638f}.scorebox{background:#f6f8fc;border-color:#dfe6f2}.scorebox strong{color:#253858}.card label.remember{color:#243959}.status{color:#425d94}.status.error{color:#a12946}.privacy-note{border-color:#dbe4f3}
 </style></head>
 <body>
 <a class="skip" href="#studio">Skip to résumé studio</a>
@@ -25,10 +29,11 @@
 <section id="matched" class="target" aria-labelledby="selected-title" hidden><div><p class="eyebrow">Selected posting</p><h2 id="selected-title"></h2><p id="selected-meta"></p></div><a id="selected-link" class="btn subtle" target="_blank" rel="noopener noreferrer" hidden>Open posting <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></section>
 <div class="grid">
 <div class="stack">
-<section class="card" aria-labelledby="master-heading"><div class="card-header"><div><div class="lab"><span class="step" aria-hidden="true">1</span><h2 id="master-heading">Master résumé</h2></div><p>Your source of truth. Paste your résumé or import a text file.</p></div><button type="button" id="choose" class="btn subtle">Import text</button></div>
+<section class="card" aria-labelledby="master-heading"><div class="card-header"><div><div class="lab"><span class="step" aria-hidden="true">1</span><h2 id="master-heading">Master résumé</h2></div><p>Import your master PDF or text once. Reuse it to draft for different jobs.</p></div><button type="button" id="choose" class="btn subtle">Import résumé</button></div>
 <label class="sr" for="master">Master résumé contents</label><textarea id="master" class="master" rows="9" maxlength="120000" spellcheck="false" autocomplete="off" placeholder="Paste your résumé here, with its original role headings and bullets."></textarea>
-<input id="master-file" class="sr" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" aria-label="Select a text résumé" tabindex="-1">
-<p class="note">Accepts .txt and .md. For PDF or Word, copy the text into the box above.</p>
+<input id="master-file" class="sr" type="file" accept=".pdf,.txt,.md,.markdown,application/pdf,text/plain,text/markdown" aria-label="Select a résumé PDF or text file" tabindex="-1">
+<p class="note">Accepts selectable-text PDFs, .txt, and .md. For scanned PDFs or Word, paste the text here.</p>
+<label class="remember"><input type="checkbox" id="remember" autocomplete="off"><span>Remember on this device after import<small>Off by default. Only extracted text is saved. Avoid on a work or shared browser.</small></span></label>
 <div class="controls"><button type="button" id="save" class="btn subtle">Save master on this browser</button><button type="button" id="delete" class="btn subtle danger" disabled>Delete saved master</button></div>
 <p class="status" id="master-status" role="status">No data is saved unless you choose Save.</p>
 </section>
@@ -50,7 +55,7 @@
 <p class="overall" id="changes">Reordering stays within a skills section or a contiguous bullet group under one role. Unclear structure is left in place.</p>
 </section>
 </div></div>
-<p class="privacy-note">The job and draft are processed in this tab. Optional master storage stays in this browser profile and can be read by scripts on this same site, so avoid saving on a company or shared computer. Nothing is uploaded, submitted, or sent. Follow the employer’s file instructions.</p>
+<p class="privacy-note">PDF bytes, job details, and drafts are processed in this tab. Only the master text, not the PDF, can be saved in this browser. A saved master does not sync across devices or profiles and can be read by scripts on this site, so avoid saving on a company or shared computer. Nothing is uploaded, submitted, or sent. Follow the employer’s file instructions.</p>
 </main>
 <article class="print-only" id="print-page"></article>
 <script>
@@ -208,26 +213,113 @@ function exportsAvailable(){
   const ready=!!draft.value.trim();
   for(const id of ["download","print","copy"])d(id).disabled=!ready;
 }
-let hasGenerated=false,dirty=false,readSequence=0;
+let hasGenerated=false,dirty=false,readSequence=0,pdfEngine;
+const PDF_VERSION="6.5.438", PDF_BYTES=8_000_000, PDF_PAGES=12, TEXT_LIMIT=120000;
+class ResumeImportError extends Error {}
+function textFromPDFItems(items) {
+  const rows=[];
+  let row="", y=null, priorX=null, priorEnd=null;
+  const flush=()=>{if(row.trim())rows.push(row.trimEnd());row="";y=null;priorX=priorEnd=null;};
+  for(const item of items) {
+    if(typeof item.str!=="string")continue;
+    const t=item.transform||[], x=Number.isFinite(t[4])?t[4]:null, yi=Number.isFinite(t[5])?t[5]:null;
+    const fontHeight=Math.abs(item.height||t[3]||0)||9;
+    // PDF.js returns items in source order; avoid aggressive layout guesses.
+    if(row&&(y!==null&&yi!==null&&Math.abs(yi-y)>Math.max(2,fontHeight*.45)
+       ||priorX!==null&&x!==null&&x+fontHeight<priorX))flush();
+    if(row&&item.str&&!/\s$/.test(row)&&!/^\s/.test(item.str)
+       &&(priorEnd===null||x===null||x-priorEnd>Math.max(.7,fontHeight*.13)))row+=" ";
+    row+=item.str.replaceAll("\u0000","");
+    if(yi!==null)y=yi;
+    if(x!==null){priorX=x;priorEnd=x+Math.max(0,Number(item.width)||0);}
+    if(item.hasEOL)flush();
+  }
+  flush();
+  return rows.join("\n");
+}
+async function pdfText(file) {
+  if(file.size>PDF_BYTES)throw new ResumeImportError("Choose a PDF under 8 MB, or paste the résumé text.");
+  if(file.size<5)throw new ResumeImportError("This PDF is empty. Choose a different file.");
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(!new TextDecoder().decode(bytes.subarray(0,1024)).includes("%PDF-"))throw new ResumeImportError("This file doesn’t appear to be a PDF.");
+  const base=new URL("./pdfjs/",location.href);
+  try {
+    pdfEngine ||= import(new URL("pdf.min.mjs",base).href).catch(error=>{pdfEngine=undefined;throw error;});
+    const engine=await pdfEngine;
+    if(engine.version!==PDF_VERSION)throw new Error("Unexpected parser version");
+    engine.GlobalWorkerOptions.workerSrc=new URL("pdf.worker.min.mjs",base).href;
+    const task=engine.getDocument({
+      data:bytes,cMapUrl:new URL("cmaps/",base).href,cMapPacked:true,standardFontDataUrl:new URL("standard_fonts/",base).href,
+      disableFontFace:true,enableXfa:false,isEvalSupported:false,
+      useWasm:false,isOffscreenCanvasSupported:false,isImageDecoderSupported:false
+    });
+    let timer,rejectPassword;
+    const password=new Promise((_,reject)=>{rejectPassword=reject;});
+    task.onPassword=()=>rejectPassword(new ResumeImportError("This PDF is password-protected. Use an unlocked text PDF or paste the résumé text."));
+    const time=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new ResumeImportError("The PDF took too long to read. Try a smaller PDF or paste the résumé text.")),30000);});
+    try{
+      return await Promise.race([time,password,(async()=>{
+        const doc=await task.promise;
+        if(doc.numPages>PDF_PAGES)throw new ResumeImportError("This PDF has more than 12 pages. Import a shorter copy or paste the résumé text.");
+        const pages=[];let length=0;
+        for(let i=1;i<=doc.numPages;i++){
+          const page=await doc.getPage(i),content=await page.getTextContent();
+          const extracted=textFromPDFItems(content.items);
+          if(extracted.trim()){length+=extracted.length+2;if(length>TEXT_LIMIT)throw new ResumeImportError("The extracted text is too long. Paste a shorter copy of the résumé.");pages.push(extracted);}
+          page.cleanup();
+        }
+        if(!pages.join("").match(/[\p{L}\p{N}]/u))throw new ResumeImportError("No selectable text found. This may be a scanned or image-only PDF. Copy text from an OCR tool you trust, or paste the résumé text.");
+        return pages.join("\n\n");
+      })()]);
+    }finally{clearTimeout(timer);await task.destroy().catch(()=>{});}
+  }catch(error){
+    if(error instanceof ResumeImportError)throw error;
+    throw new ResumeImportError("Couldn’t read this PDF in this browser. Try an unlocked, selectable-text PDF or paste the résumé text.");
+  }
+}
+function rememberMaster() {
+  try{
+    const existing=localStorage.getItem(STORE);
+    if(existing){
+      let prior=null;try{prior=JSON.parse(existing)?.text;}catch(_){}
+      if(typeof prior==="string"&&prior!==master.value&&!confirm("Replace the previously saved master just in this browser?"))return "kept";
+    }
+    localStorage.setItem(STORE,JSON.stringify({text:master.value}));
+    d("delete").disabled=false;
+    return "saved";
+  }catch(_){return "unavailable";}
+}
 function editDraft(){dirty=true;exportsAvailable();msg("draft-status","Draft edited in this tab. Your saved master is unchanged.");}
 d("choose").addEventListener("click",()=>d("master-file").click());
 d("master-file").addEventListener("change",async()=>{
-  const a=d("master-file"), f=a.files[0], ticket=++readSequence;if(!f)return;
+  const a=d("master-file"), f=a.files[0], ticket=++readSequence;
+  if(!f)return;
+  const wantRemember=d("remember").checked;
+  const isPDF=/\.pdf$/i.test(f.name)||f.type==="application/pdf";
+  msg("master-status",isPDF?"Reading your PDF on this device…":"Reading the text file…");
+  d("choose").disabled=true;
   try{
-    if(!/\.(?:txt|md|markdown)$/i.test(f.name))throw new Error("Choose a .txt or .md file. Paste the text from a PDF or Word résumé.");
-    if(f.size>480000)throw new Error("This file is too large. Paste a shorter text copy.");
-    const text=new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer());
+    if(!isPDF&&!/\.(?:txt|md|markdown)$/i.test(f.name))throw new ResumeImportError("Choose a .pdf, .txt or .md file. Paste the text from a Word résumé.");
+    if(!isPDF&&f.size>480000)throw new ResumeImportError("This file is too large. Paste a shorter text copy.");
+    const text=isPDF?await pdfText(f):new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer());
     if(ticket!==readSequence)return;
-    if(text.length>120000||text.includes("\0"))throw new Error("This file is not a supported text résumé or it exceeds the text limit.");
-    if(master.value.trim()&&master.value!==text&&!confirm("Replace the master text currently in this tab?"))return;
-    master.value=text;msg("master-status","Imported to this tab. Nothing was uploaded or saved.");  
-  }catch(error){if(ticket===readSequence)msg("master-status",error instanceof TypeError?"Use a UTF-8 text file or paste the résumé text instead.":error.message,true);}
-  finally{if(ticket===readSequence)a.value="";}
+    if(text.length>TEXT_LIMIT||text.includes("\0")||!text.trim())throw new ResumeImportError("This file has no supported résumé text or exceeds the text limit.");
+    if(master.value.trim()&&master.value!==text&&!confirm("Replace the master text currently in this tab?")){msg("master-status","Import canceled. Your current text is unchanged.");return;}
+    master.value=text;
+    const memo=wantRemember&&d("remember").checked?rememberMaster():"not_saved";
+    const notice=memo==="saved"?"Extracted text saved in this browser. The file was not saved.":memo==="kept"?"Your previous saved master wasn’t replaced.":memo==="unavailable"?"This browser didn’t allow local saving; the text is in this tab only.":"Text is in this tab only; nothing was saved.";
+    msg("master-status",(isPDF?"PDF text imported. Check the section order and line breaks. ":"Text imported. ")+notice,memo==="unavailable");
+  }catch(error){
+    if(ticket===readSequence)msg("master-status",error instanceof ResumeImportError?error.message:"Use a UTF-8 text file or paste the résumé text instead.",true);
+  }
+  finally{if(ticket===readSequence){a.value="";d("choose").disabled=false;}}
 });
 d("save").addEventListener("click",()=>{
   if(!master.value.trim()){msg("master-status","Add your master résumé before saving it.",true);master.focus();return;}
-  try{localStorage.setItem(STORE,JSON.stringify({text:master.value}));d("delete").disabled=false;msg("master-status","Saved on this browser only. Use Delete saved master to remove the stored copy.");}
-  catch(_){msg("master-status","This browser didn’t allow local saving. Your current text is still in this tab.",true);}
+  const status=rememberMaster();
+  if(status==="saved")msg("master-status","Master text saved on this browser only. Use Delete saved master to remove it.");
+  else if(status==="kept")msg("master-status","Kept your previous saved master. The current text is still in this tab.");
+  else msg("master-status","This browser didn’t allow local saving. Your current text is still in this tab.",true);
 });
 d("delete").addEventListener("click",()=>{
   try{localStorage.removeItem(STORE);d("delete").disabled=true;msg("master-status","Deleted the saved master. The text open in this tab is unchanged.");}
