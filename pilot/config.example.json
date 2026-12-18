@@ -1,0 +1,26 @@
+{
+  "titles": [
+    "Oracle Database Administrator",
+    "Oracle DBA"
+  ],
+  "locations": [
+    "Bengaluru",
+    "Bangalore",
+    "Hyderabad",
+    "Chennai",
+    "Remote"
+  ],
+  "skills": [
+    "Oracle RAC",
+    "RMAN",
+    "Data Guard"
+  ],
+  "watch_skills": [
+    "GoldenGate",
+    "Exadata"
+  ],
+  "boards": [],
+  "scan_seconds": 3600,
+  "chat_id": null,
+  "owner_id": null
+}
