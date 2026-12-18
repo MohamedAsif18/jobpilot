@@ -1,0 +1,39 @@
+name: Refresh public job list
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 */3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/public-list.yml'
+      - 'public-feed/**'
+
+permissions:
+  contents: write
+concurrency:
+  group: public-job-list
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Test public listing policy
+        run: python3 -m unittest discover -s public-feed -v
+      - name: Vendor the pinned browser-only PDF parser
+        run: bash public-feed/pdfjs-vendor.sh
+      - name: Collect public listings
+        run: python3 public-feed/collect.py
+      - name: Publish job metadata and fixed PDF assets only
+        run: |
+          git add -- public-jobs.json pdfjs
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=JobPilot -c user.email=jobpilot@users.noreply.github.com commit -m 'Refresh public Oracle DBA openings'
+          git pull --rebase origin main
+          git push origin HEAD:main
