@@ -1,0 +1,120 @@
+name: JobPilot phone demo
+on:
+  workflow_dispatch:
+    inputs:
+      pairing_phrase:
+        description: Fresh phrase (16–100 characters) to send to your bot in a private Telegram chat
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: jobpilot-phone-demo
+  cancel-in-progress: false
+
+jobs:
+  phone-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      JOBPILOT_TELEGRAM_TOKEN: ${{ secrets.JOBPILOT_TELEGRAM_TOKEN }}
+      PAIRING_PHRASE: ${{ inputs.pairing_phrase }}
+    steps:
+      - name: Send and verify a fictional job alert
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hmac
+          import json
+          import os
+          import re
+          import secrets
+          import sys
+          import time
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+          
+          class DemoError(Exception):
+              pass
+          
+          def telegram(token):
+              def call(method, **data):
+                  req = Request("https://api.telegram.org/bot" + token + "/" + method,
+                                data=json.dumps(data).encode(),
+                                headers={"Content-Type": "application/json"})
+                  try:
+                      with urlopen(req, timeout=22) as response:
+                          result = json.load(response)
+                  except HTTPError as error:
+                      if error.code == 401:
+                          raise DemoError("Telegram rejected the token. Check the repository secret.") from None
+                      if error.code == 409:
+                          raise DemoError("This bot already has a listener or webhook. Stop it and retry.") from None
+                      raise DemoError("Telegram API request failed. Check the bot and retry later.") from None
+                  except (OSError, ValueError):
+                      raise DemoError("Telegram did not respond. Check the bot chat before rerunning.") from None
+                  if not result.get("ok"):
+                      raise DemoError("Telegram rejected this request.")
+                  return result["result"]
+              return call
+          
+          def run(call, phrase, now=time.monotonic, unix=time.time):
+              if len(phrase) < 16 or len(phrase) > 100 or "\n" in phrase:
+                  raise DemoError("Use a fresh pairing phrase, 16–100 characters, all on one line.")
+              started = int(unix()) - 120
+              offset = 0
+              target = None
+              end = now() + 85
+              while now() < end and target is None:
+                  batch = call("getUpdates", offset=offset, timeout=8, allowed_updates=["message", "callback_query"])
+                  for update in batch:
+                      offset = max(offset, update["update_id"] + 1)
+                      msg = update.get("message") or {}
+                      chat = msg.get("chat") or {}
+                      sender = msg.get("from") or {}
+                      if (chat.get("type") == "private" and chat.get("id") == sender.get("id") and
+                          not sender.get("is_bot") and msg.get("date", 0) >= started and
+                          hmac.compare_digest(str(msg.get("text", "")).strip().encode(), phrase.encode())):
+                          target = chat["id"]
+                          break
+              if target is None:
+                  raise DemoError("No matching private message found. Send the pairing phrase to your bot and rerun.")
+              code = "demo:" + secrets.token_urlsafe(16)
+              receipt = call("sendMessage", chat_id=target,
+                  text="FICTIONAL JOB — Oracle DBA · Bengaluru hybrid\nWhy it matched: Oracle RAC, RMAN and Data Guard.\nCheck: GoldenGate requested; salary not listed.\nThis is a preview only. Nothing will be sent to an employer.",
+                  reply_markup={"inline_keyboard": [[{"text": "Approve simulated application", "callback_data": code}]]})
+              end = now() + 95
+              while now() < end:
+                  batch = call("getUpdates", offset=offset, timeout=8, allowed_updates=["message", "callback_query"])
+                  for update in batch:
+                      offset = max(offset, update["update_id"] + 1)
+                      q = update.get("callback_query") or {}
+                      if not q:
+                          continue
+                      msg = q.get("message") or {}
+                      chat = msg.get("chat") or {}
+                      if (chat.get("type") == "private" and chat.get("id") == target and
+                          q.get("from", {}).get("id") == target and msg.get("message_id") == receipt["message_id"] and
+                          hmac.compare_digest(str(q.get("data", "")).encode(), code.encode())):
+                          call("answerCallbackQuery", callback_query_id=q["id"], text="Demo approved. Nothing was submitted.")
+                          call("editMessageReplyMarkup", chat_id=target, message_id=receipt["message_id"],
+                               reply_markup={"inline_keyboard": []})
+                          call("sendMessage", chat_id=target, text="Simulated application approved. No employer was contacted.")
+                          print("Demo approval confirmed.")
+                          return
+              call("editMessageReplyMarkup", chat_id=target, message_id=receipt["message_id"],
+                   reply_markup={"inline_keyboard": []})
+              print("Demo alert was sent; no approval was received before it expired.")
+          
+          if __name__ == "__main__":
+              token = os.environ.get("JOBPILOT_TELEGRAM_TOKEN", "")
+              phrase = os.environ.get("PAIRING_PHRASE", "").strip()
+              try:
+                  if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
+                      raise DemoError("Add JOBPILOT_TELEGRAM_TOKEN as an Actions repository secret.")
+                  run(telegram(token), phrase)
+              except DemoError as error:
+                  print(str(error), file=sys.stderr)
+                  sys.exit(1)
+          PY
