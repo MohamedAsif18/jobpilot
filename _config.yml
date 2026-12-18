@@ -1,0 +1,4 @@
+# Deploy only the redesigned website. The legacy runner and its data are not site assets.
+exclude:
+  - data
+  - scripts
