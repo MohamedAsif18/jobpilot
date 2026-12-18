@@ -9,7 +9,7 @@
 @media(min-width:1100px){.layout{grid-template-columns:205px minmax(0,1fr) 291px;gap:22px}.feed-title,.post{padding-inline:17px}.rail-panel{padding-inline:15px}}
 @media(max-width:1040px){.layout{grid-template-columns:157px minmax(0,1fr) 244px;gap:12px}.wrap{width:calc(100% - 30px)}}
 @media(max-width:850px){.layout{grid-template-columns:155px minmax(0,1fr)}.right-rail{position:static;grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.wrap{width:calc(100% - 22px)}body{padding-bottom:calc(53px + env(safe-area-inset-bottom))}.layout{grid-template-columns:minmax(0,1fr);padding-top:10px}.desktop-left{display:none}.right-rail{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr))}.topinner{height:51px;gap:8px}.topright{gap:6px}.topright .small-state{display:none}.topright .btn{min-height:33px;font-size:.72rem;padding:.3rem .45rem}.brand{font-size:1.1rem;gap:6px}.brand span:first-child{width:30px;height:30px;border-radius:9px}.brand .icon{width:17px;height:17px}.feed-title{padding:12px 12px 9px}.feed-title h1{font-size:1.29rem}.report-state{padding:10px 9px;gap:8px}.state-icon{width:30px;height:30px;border-radius:9px}.state-icon .icon{width:16px;height:16px}.state-info h2{font-size:.84rem}.state-info p{font-size:.69rem}.state-actions .btn{font-size:.68rem;padding:.35rem .45rem;min-height:30px;gap:3px}.state-actions .btn .icon{width:12px}.bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);z-index:8;bottom:0;left:0;right:0;min-height:54px;padding:3px 6px calc(3px + env(safe-area-inset-bottom));border-top:1px solid var(--stroke);background:#0e1420f5;backdrop-filter:blur(12px)}.bottom-nav button,.bottom-nav a{justify-content:center;flex-direction:column;gap:1px;padding:.22rem .13rem;min-height:43px;font-size:.63rem}.bottom-nav [aria-current=true]{color:#c1cdff;background:#1b2740}.bottom-nav .icon{width:18px;height:18px}.footer{padding-bottom:10px}.right-rail{scroll-margin-top:60px}.feed{scroll-margin-top:63px}}
+@media(max-width:620px){.wrap{width:calc(100% - 22px)}body{padding-bottom:calc(53px + env(safe-area-inset-bottom))}.layout{grid-template-columns:minmax(0,1fr);padding-top:10px}.desktop-left{display:none}.right-rail{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr))}.topinner{height:51px;gap:8px}.topright{gap:6px}.topright .small-state{display:none}.topright .btn{min-height:33px;font-size:.72rem;padding:.3rem .45rem}.brand{font-size:1.1rem;gap:6px}.brand span:first-child{width:30px;height:30px;border-radius:9px}.brand .icon{width:17px;height:17px}.feed-title{padding:12px 12px 9px}.feed-title h1{font-size:1.29rem}.report-state{padding:10px 9px;gap:8px}.state-icon{width:30px;height:30px;border-radius:9px}.state-icon .icon{width:16px;height:16px}.state-info h2{font-size:.84rem}.state-info p{font-size:.69rem}.state-actions .btn{font-size:.68rem;padding:.35rem .45rem;min-height:30px;gap:3px}.state-actions .btn .icon{width:12px}.bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:8;bottom:0;left:0;right:0;min-height:54px;padding:3px 6px calc(3px + env(safe-area-inset-bottom));border-top:1px solid var(--stroke);background:#0e1420f5;backdrop-filter:blur(12px)}.bottom-nav button,.bottom-nav a{justify-content:center;flex-direction:column;gap:1px;padding:.22rem .13rem;min-height:43px;font-size:.63rem}.bottom-nav [aria-current=true]{color:#c1cdff;background:#1b2740}.bottom-nav .icon{width:18px;height:18px}.footer{padding-bottom:10px}.right-rail{scroll-margin-top:60px}.feed{scroll-margin-top:63px}}
 @media(max-width:360px){.wrap{width:calc(100% - 14px)}.state-info p{max-width:150px}.right-rail{grid-template-columns:1fr}.stat{padding:7px}.filter select{max-width:79px;padding-inline:3px}.topright .btn .icon{display:none}.list-meta{font-size:.62rem}.post-body{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 </style></head>
@@ -26,6 +26,8 @@
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H6V3zm6 0v5h5M9 12h6m-6 4h6"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="17" r="2" fill="currentColor"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
 </defs></svg>
 <header class="top"><div class="topinner wrap">
@@ -38,6 +40,8 @@
 <nav class="left-nav" aria-label="Workspace">
 <button class="nav-feed" aria-current="true" type="button"><svg class="icon" aria-hidden="true"><use href="#i-feed"/></svg> Match feed</button>
 <button class="nav-sample" type="button"><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg> Sample feed</button>
+<a href="resume.html"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Résumé Studio</a>
+<a href="settings.html"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Search settings</a>
 <a href="#activity"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Activity guide</a>
 <p class="hint">Private shortcuts</p>
 <a href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Latest search</a>
@@ -85,11 +89,12 @@
 <section class="card rail-panel" id="privacy"><div class="rail-head"><h2>Privacy</h2><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></div>
 <p class="rail-copy">The public page has no access to your GitHub or Telegram data. A snapshot is read in this tab and is never uploaded.</p></section>
 </aside></div>
-<footer class="wrap footer"><span>JobPilot · Automatic discovery, manual applications</span><a href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer">Private report ↗</a></footer>
+<footer class="wrap footer"><span>JobPilot · Automatic discovery, manual applications</span><a href="settings.html">Search settings</a><a href="resume.html">Résumé Studio</a><a href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer">Private report ↗</a></footer>
 <nav class="bottom-nav" aria-label="Mobile navigation">
 <button class="nav-feed" type="button" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#i-feed"/></svg> Feed</button>
 <button class="nav-sample" type="button"><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg> Samples</button>
-<a href="#activity"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Activity</a>
+<a href="resume.html" aria-label="Résumé Studio"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Résumé</a>
+<a href="settings.html" aria-label="Search settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Settings</a>
 <a href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Report</a>
 </nav>
 <script>
@@ -122,7 +127,7 @@ function sanitize(data) {
   const records=data.listings.slice(0,750).flatMap((r,i)=>{
     if(!r||typeof r!=="object"||!value(r.title,240))return [];
     const title=value(r.title,240), location=value(r.location,150), score=positive(r.score);
-    return [{key:i,title,company:value(r.company,145)||"Employer not listed",location:location||"Location not listed",group:country(location,r.region),url:webURL(r.url),score:score!==null&&score<=100?score:null,evidence:value(r.visa_evidence,350),experience:value(r.experience,140),salary:value(r.salary,140),skills:Array.isArray(r.skills)?r.skills.slice(0,12).map(s=>value(s,48)).filter(Boolean):[],listed:date(r.listed_at),status:value(r.status,50)}];
+    return [{key:i,title,company:value(r.company,145)||"Employer not listed",location:location||"Location not listed",group:country(location,r.region),url:webURL(r.url),score:score!==null&&score<=100?score:null,evidence:value(r.visa_evidence,350),description:value(r.description,12000),experience:value(r.experience,140),salary:value(r.salary,140),skills:Array.isArray(r.skills)?r.skills.slice(0,12).map(s=>value(s,48)).filter(Boolean):[],listed:date(r.listed_at),status:value(r.status,50)}];
   });
   return {records,coverage:data.coverage&&typeof data.coverage==="object"?data.coverage:{},when:date(data.generated_at)};
 }
@@ -152,10 +157,21 @@ function postCard(job){
     }
   }else{
     a.append(node("span","post-note",job.listed?"Feed date: "+dateFmt.format(job.listed):"Feed date not stated"));
+    const draft=node("button","","Draft résumé");draft.type="button";draft.addEventListener("click",()=>openDraft(job));a.append(draft);
     if(job.url)a.append(ext(job.url,"Open posting ↗"));
     else a.append(node("span","post-note","No valid posting link"));
   }
   c.append(a);return c;
+}
+function openDraft(job){
+  const pair={title:job.title,company:job.company,url:job.url?job.url.href:"",description:job.description||""};
+  try { sessionStorage.setItem("jobpilot.draft.job.v1",JSON.stringify(pair)); location.assign("resume.html"); }
+  catch(_) {
+    pair.description=pair.description.slice(0,3300);
+    const bytes=new TextEncoder().encode(JSON.stringify(pair));
+    const payload=btoa(Array.from(bytes,x=>String.fromCharCode(x)).join("")).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    location.assign("resume.html#draft="+payload);
+  }
 }
 function take(key,next){
   if(next)decisions.set(key,next);else decisions.delete(key);
