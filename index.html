@@ -2,23 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f6f8fc">
+<meta name="theme-color" content="#f5f7f3">
 <meta name="referrer" content="no-referrer">
-<title>JobPilot • Latest jobs</title>
+<meta name="description" content="Browse Oracle DBA openings from employer feeds and tailor your résumé to the role.">
+<title>JobPilot | Oracle DBA jobs</title>
 <style>
-:root{
-  font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --ink:#111c32;--muted:#516078;--blue:#2248ab;--bright:#163584;--light:#eef3ff;
-  --border:#dce3ee;--surface:#fff;--page:#f6f8fc;--outline:#244fd0;
-}
-*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);min-height:100vh}button{font:inherit;cursor:pointer}button[disabled]{cursor:wait;opacity:.7}a{color:var(--blue)}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid var(--outline);outline-offset:3px}a,button{-webkit-tap-highlight-color:transparent}
-.wrap{width:min(760px,calc(100% - 36px));margin-inline:auto}.top{background:var(--surface);border-bottom:1px solid var(--border)}.top-inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:6px}.brand{display:inline-flex;gap:9px;align-items:center;color:var(--ink);text-decoration:none;font-size:1.12rem;font-weight:820;letter-spacing:-.04em;white-space:nowrap}.brand strong{color:var(--blue)}.mark{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;color:#fff;background:var(--blue);flex:none}.mark svg,.refresh svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}.nav{display:flex;align-items:center;gap:clamp(10px,3vw,20px);flex-wrap:wrap;justify-content:flex-end}.nav a{color:#3e4d68;text-decoration:none;font-size:.85rem;font-weight:640;padding-block:8px}.nav a:hover{color:var(--blue);text-decoration:underline}
-main{padding:clamp(26px,5vw,54px) 0 16px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:16px}.intro h1{margin:0 0 4px;letter-spacing:-.055em;font-size:clamp(2rem,5vw,2.88rem);line-height:1.1;font-weight:850}.intro p{margin:0;color:var(--muted);font-size:.95rem}.refresh,.prepare{border-radius:9px;padding:10px 13px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font-size:.86rem;font-weight:720;transition:background .14s,border-color .14s,color .14s}.refresh{color:white;background:var(--blue);border:1px solid var(--blue)}.refresh:not(:disabled):hover{background:var(--bright);border-color:var(--bright)}.refresh:not(:disabled):active,.prepare:active{transform:translateY(1px)}.status{margin:0 0 8px;color:var(--muted);font-size:.83rem;min-height:1.35em}
-.list{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}.job{display:flex;align-items:center;justify-content:space-between;gap:17px;padding:17px 19px}.job+.job{border-top:1px solid var(--border)}.job-info{min-width:0}.job-title{font-size:1rem;line-height:1.35;font-weight:760;margin:0;overflow-wrap:anywhere}.job-link{color:var(--ink);text-decoration:none}.job-link:hover{color:var(--blue);text-decoration:underline}.job-meta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;color:var(--muted);font-size:.83rem;margin-top:4px;overflow-wrap:anywhere}.job-meta>*+*::before{content:"·";margin-right:8px;color:#71819d}.company{font-weight:640}.prepare{color:#1b409d;background:var(--light);border:1px solid #d7e1fa;flex:none}.prepare:hover{background:#e4ecff;border-color:#afc2f1}.notice{padding:15px 17px;margin:0 0 9px;background:#fff;border:1px solid var(--border);border-radius:11px;color:#40506b}.notice:empty{display:none}.skip{position:absolute;left:10px;top:-7rem;padding:9px 12px;background:#fff;z-index:5}.skip:focus{top:8px}.footer{padding:1px 0 25px;font-size:.82rem;color:var(--muted)}.footer a{color:inherit}.private-note{margin-left:4px;color:var(--muted)}
-@media(max-width:550px){.wrap{width:calc(100% - 26px)}.top-inner{min-height:57px}.intro{align-items:flex-start;gap:9px;margin-bottom:13px}.intro p{font-size:.86rem}.intro h1{font-size:2.18rem}.refresh{padding:7px 10px;font-size:.8rem;align-self:flex-start;margin-top:1px}.job{padding:14px 13px;align-items:flex-start;flex-direction:column;gap:9px}.prepare{min-height:42px;padding:5px 10px;font-size:.81rem}.job-meta{margin-top:4px}}
-@media(max-width:345px){.intro{flex-wrap:wrap}.nav{gap:9px}.nav a{font-size:.76rem}.mark{width:24px;height:24px}.wrap{width:calc(100% - 21px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+:root{font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ink:#172822;--sub:#465a50;--dim:#53675d;--line:#d9e4dc;--white:#fff;--paper:#f5f7f3;--green:#164b3b;--green-dark:#0e3428;--mint:#daf0cd}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}button[disabled]{cursor:wait;opacity:.72}
+a{color:var(--green);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #25805f;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(62rem,calc(100% - 2.5rem));margin-inline:auto}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.25rem}
+.brand{display:inline-flex;align-items:center;gap:.55rem;color:var(--ink);text-decoration:none;font-size:1.2rem;font-weight:820;letter-spacing:-.04em;white-space:nowrap}
+.mark{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:.65rem;background:var(--green);color:var(--mint);flex:none}
+.mark svg,.refresh svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.65rem,3vw,1.5rem);flex-wrap:wrap}.nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--sub);text-decoration:none;font-weight:670;font-size:.88rem}.nav a:hover{text-decoration:underline;color:var(--green)}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:1.75rem 0 2rem;padding:clamp(1.45rem,5vw,3rem);border-radius:1.45rem;background:#153c30;color:#fff}
+.hero-copy{position:relative;z-index:1;max-width:35rem}.eyebrow{margin:0 0 .6rem;color:#d2edc3;font-size:.71rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{margin:0;max-width:12ch;font-size:clamp(2.15rem,5.4vw,4rem);line-height:1.04;letter-spacing:-.065em;font-weight:830;text-wrap:balance}.hero-copy>p:last-child{margin:1rem 0 0;max-width:37ch;color:#e1eee6;font-size:.98rem}
+.route{position:absolute;width:41%;height:auto;inset-inline-end:-.4%;top:50%;transform:translateY(-50%);z-index:-1;pointer-events:none}
+.feed-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:.8rem}.feed-head h2{font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.2;letter-spacing:-.04em;margin:0 0 .2rem}
+.status,.search-status{font-size:.83rem;color:var(--dim);margin:0}.search-status:empty{display:none}
+.refresh,.prepare{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;border:1px solid transparent;border-radius:.65rem;padding:.48rem .8rem;font-size:.84rem;font-weight:740;white-space:nowrap}
+.refresh{background:var(--white);color:var(--green);border-color:#b4cabe}.refresh:not(:disabled):hover{background:#e8f1e8;border-color:var(--green)}.prepare{background:var(--green);color:white}.prepare:hover{background:var(--green-dark)}.prepare:not(:disabled):active,.refresh:not(:disabled):active{transform:translateY(1px)}
+.search{display:flex;align-items:center;gap:.6rem;margin:0 0 .65rem}.search input{width:min(100%,27rem);min-height:44px;padding:.62rem .85rem;border-radius:.65rem;border:1px solid #b4cabe;background:var(--white);color:var(--ink);font-size:.92rem}.search input::placeholder{color:var(--dim)}.search-status{margin:0 0 .7rem}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}.job{display:grid;grid-template-columns:2.5rem minmax(0,1fr) auto;align-items:center;gap:.85rem;border:1px solid var(--line);border-radius:.95rem;padding:1rem;background:var(--white)}.job:hover{border-color:#abc0b1}
+.monogram{align-self:start;display:grid;place-items:center;height:2.5rem;border-radius:.65rem;background:#e6f0e8;color:var(--green);font-size:.79rem;font-weight:820;letter-spacing:.04em}.job-info{min-width:0}.job-title{margin:0;font-size:1.04rem;line-height:1.35;font-weight:780;overflow-wrap:anywhere}
+.job-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.13rem .52rem;color:var(--dim);font-size:.83rem;margin-top:.22rem;overflow-wrap:anywhere}.job-meta>*+*::before{content:"·";margin-right:.52rem;color:#627a6d}.company{font-weight:730;color:var(--sub)}
+.job-notes{margin:.5rem 0 0;color:var(--sub);font-size:.82rem;line-height:1.35;overflow-wrap:anywhere}.actions{display:grid;justify-items:stretch;align-content:center;gap:.25rem}.posting{display:flex;justify-content:center;align-items:center;min-height:34px;padding:0 .3rem;font-size:.79rem;font-weight:650;text-decoration:none;white-space:nowrap}.posting:hover{text-decoration:underline}
+.notice{padding:1rem;margin:.75rem 0;background:#fff;border:1px solid var(--line);border-radius:.8rem;color:var(--sub)}.notice:empty{display:none}.skip,.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{position:fixed;z-index:10;width:auto;height:auto;clip-path:none;top:.5rem;left:.5rem;padding:.6rem .8rem;background:#fff}
+.footer{display:flex;justify-content:space-between;align-items:start;gap:.7rem 1.2rem;flex-wrap:wrap;margin:1.5rem auto 0;padding:1rem 0 1.6rem;border-top:1px solid var(--line);font-size:.83rem;color:var(--dim)}.footer p{margin:0}.footer a{font-weight:680}
+@media(max-width:43rem){.route{width:40%;opacity:.55;inset-inline-end:-7%;top:44%}}
+@media(max-width:35rem){.wrap{width:calc(100% - 1.5rem)}.top-inner{min-height:3.65rem;gap:.5rem}.nav{gap:.65rem}.nav a{font-size:.78rem}.brand{font-size:1.03rem;gap:.4rem}.mark{width:1.65rem;height:1.65rem}.hero{margin:1rem 0 1.35rem;border-radius:1rem}.hero-copy>p:last-child{font-size:.9rem}.route{width:48%;inset-inline-end:-11%;opacity:.25}.feed-head{gap:.35rem}.refresh{padding-inline:.55rem}.job{grid-template-columns:2rem minmax(0,1fr);gap:.55rem .65rem;padding:.8rem}.monogram{height:2rem}.job-title{font-size:.98rem}.actions{display:flex;gap:.75rem;grid-column:2;flex-wrap:wrap;align-items:center}.posting{min-height:44px}.job-notes{margin-top:.38rem}.footer{margin-top:1rem}.search input{width:100%}}
+@media(max-width:22rem){.nav{gap:.48rem}.nav a{font-size:.72rem}.feed-head{align-items:center}.refresh{font-size:.78rem}.hero h1{font-size:2rem}}
+@media(prefers-reduced-motion:no-preference){.refresh,.prepare,.job{transition:background .15s,border-color .15s}}
 </style>
 </head>
 <body>
@@ -26,22 +48,32 @@ main{padding:clamp(26px,5vw,54px) 0 16px}.intro{display:flex;justify-content:spa
 <header class="top">
 <div class="wrap top-inner">
 <a class="brand" href="./" aria-label="JobPilot home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 17-6-6 16-3-7-8-3Zm8 3 5-5"/></svg></span><span>Job<strong>Pilot</strong></span></a>
-<nav class="nav" aria-label="JobPilot"><a href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" rel="noopener noreferrer" target="_blank" title="Personalized matches in your private GitHub runner">Private matches</a><a href="resume.html" title="Open Resume Studio">Studio</a></nav>
+<nav class="nav" aria-label="JobPilot"><a href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" rel="noopener noreferrer" target="_blank">Private matches</a><a href="resume.html">Résumé Studio</a></nav>
 </div>
 </header>
+
 <main class="wrap" id="main">
-<section aria-labelledby="headline">
-<div class="intro">
-<div><h1 id="headline">Latest jobs</h1><p>Oracle DBA roles from public employer feeds.</p></div>
-<button type="button" class="refresh" id="refresh">Refresh jobs</button>
-</div>
-<p class="status" id="status" role="status">Loading job listings…</p>
+<section class="hero" aria-labelledby="headline">
+<div class="hero-copy"><p class="eyebrow">JobPilot · Oracle DBA</p><h1 id="headline">Find your next Oracle DBA role.</h1><p>Browse employer listings, pick a role, and tailor your résumé to it.</p></div>
+<svg class="route" aria-hidden="true" viewBox="0 0 380 240" fill="none">
+<path d="M31 181H351M31 136H351M31 91H351M31 46H351M91 26V213M148 26V213M205 26V213M262 26V213M319 26V213" stroke="#bde4ba" stroke-opacity=".16"/>
+<circle cx="262" cy="91" r="63" stroke="#bde4ba" stroke-opacity=".28"/><circle cx="262" cy="91" r="46" stroke="#bde4ba" stroke-opacity=".4"/><circle cx="262" cy="91" r="27" stroke="#bde4ba" stroke-opacity=".6"/>
+<path d="M53 190h65c21 0 38-17 38-38v-23c0-21 17-38 38-38h68" stroke="#cceab9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 8"/>
+<circle cx="53" cy="190" r="6" fill="#cceab9"/><circle cx="156" cy="150" r="6" fill="#cceab9"/>
+<path d="m249 88 29-13-12 30-4-12-13-5Z" stroke="#dbf4c8" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+</section>
+<section aria-labelledby="list-title">
+<div class="feed-head"><div><h2 id="list-title">Public job listings</h2><p class="status" id="status" role="status">Loading listings…</p></div>
+<button type="button" class="refresh" id="refresh"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 7a8 8 0 0 0-13-1L3 9m0-5v5h5m-3 8a8 8 0 0 0 13 1l3-3m0 5v-5h-5"/></svg><span id="refresh-label">Refresh jobs</span></button></div>
+<div class="search" id="search-box" hidden><label for="filter" class="sr-only">Find a role, company or location in these listings</label><input type="search" id="filter" placeholder="Filter by role, company or location" maxlength="120" autocomplete="off"></div>
+<p class="search-status" id="search-status" role="status"></p>
 <p class="notice" id="notice" role="status"></p>
 <ul class="list" id="listings" aria-label="Public job listings" hidden></ul>
-<noscript><p class="notice">Enable JavaScript to load the public job feed.</p></noscript>
+<noscript><p class="notice">Enable JavaScript to load job listings.</p></noscript>
 </section>
 </main>
-<footer class="wrap footer"><a href="settings.html">Search preferences</a></footer>
+<footer class="wrap footer"><p>Public listings are separate from your <a href="https://github.com/MohamedAsif18/jobpilot-runner/blob/main/reports/latest.md" rel="noopener noreferrer" target="_blank">private matches</a> (GitHub sign-in required).</p><a href="settings.html">Search preferences</a></footer>
 <script>
 const RAW_FEED = "https://raw.githubusercontent.com/MohamedAsif18/jobpilot/main/public-jobs.json";
 const FALLBACK = "public-jobs.json";
@@ -52,6 +84,10 @@ const list = $("listings");
 const notice = $("notice");
 const line = $("status");
 let hasFeed = false;
+let allJobs = [];
+const filterInput = $("filter");
+const filterStatus = $("search-status");
+const refreshLabel = $("refresh-label");
 
 function safeLink(value) {
   if (typeof value !== "string" || value.length > 3000) return "";
@@ -114,17 +150,26 @@ function prepare(entry) {
   }
   window.location.assign(destination);
 }
+function initials(company) {
+  const parts = company.match(/[\p{L}\p{N}]+/gu) || [];
+  return (parts.slice(0,2).map(word=>Array.from(word)[0]).join("") || "DB").toLocaleUpperCase();
+}
+function filterListings() {
+  const query = filterInput.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const displayed = query.length ? allJobs.filter(job => {
+    const searchable = [job.title, job.company, job.location].join(" ").toLocaleLowerCase();
+    return query.every(term=>searchable.includes(term));
+  }) : allJobs;
+  filterStatus.textContent = query.length ? (!displayed.length ? "No listings match those words. Try a different search." : displayed.length + " of " + allJobs.length + " listings") : "";
+  render(displayed);
+}
 function render(entries) {
   const fragment = document.createDocumentFragment();
   entries.forEach(job => {
-    const row = el("li","job");
-    const main = el("div","job-info"), heading = el("h2","job-title");
-    const title = el("a","job-link",job.title);
-    title.href = job.url;
-    title.target = "_blank";
-    title.rel = "noopener noreferrer";
-    title.setAttribute("aria-label",job.title + " — view original posting (opens in a new tab)");
-    heading.appendChild(title);
+    const row = el("li","job"), marker = el("span","monogram",initials(job.company));
+    marker.setAttribute("aria-hidden","true");
+    const main = el("div","job-info"), heading = el("h3","job-title");
+    heading.textContent = job.title;
     main.appendChild(heading);
     const details = el("div","job-meta");
     for (const [value, cn] of [[job.company,"company"],[job.location,"location"]]) {
@@ -137,11 +182,23 @@ function render(entries) {
       details.appendChild(date);
     }
     if (details.childNodes.length) main.appendChild(details);
-    const button = el("button","prepare","Prepare application");
+    const summary = job.description.match(/^Technical terms in the posting:\s*([^\r\n]+)/mi);
+    if (summary) {
+      const terms = summary[1].replace(/\.$/,"").split(",").slice(0,4).map(t => t.trim()).filter(Boolean);
+      if (terms.length) main.appendChild(el("p","job-notes",terms.join(" · ")));
+    }
+    const button = el("button","prepare","Tailor résumé");
     button.type = "button";
-    button.setAttribute("aria-label","Prepare application for " + job.title);
+    button.setAttribute("aria-label","Tailor résumé for " + job.title);
     button.addEventListener("click",() => prepare(job));
-    row.append(main,button);
+    const actions = el("div","actions");
+    const posting = el("a","posting","Original posting ↗");
+    posting.href = job.url;
+    posting.target = "_blank";
+    posting.rel = "noopener noreferrer";
+    posting.setAttribute("aria-label","Original posting for " + job.title + " (opens in a new tab)");
+    actions.append(button,posting);
+    row.append(marker,main,actions);
     fragment.appendChild(row);
   });
   list.replaceChildren(fragment);
@@ -163,7 +220,7 @@ async function readFeed(url, bust) {
 }
 async function refresh(bust = false) {
   refreshButton.disabled = true;
-  refreshButton.textContent = "Refreshing…";
+  refreshLabel.textContent = "Refreshing…";
   list.setAttribute("aria-busy","true");
   notice.textContent = "";
   try {
@@ -171,7 +228,10 @@ async function refresh(bust = false) {
     try { feed = await readFeed(RAW_FEED,bust); }
     catch { feed = await readFeed(FALLBACK,bust); fallback = true; }
     const entries = feed.listings.map(normalize).filter(Boolean);
-    render(entries);
+    allJobs = entries;
+    $("search-box").hidden = !entries.length;
+    if (!entries.length) filterInput.value = "";
+    filterListings();
     hasFeed = true;
     const count = entries.length + (entries.length === 1 ? " listing" : " listings");
     const updated = dateLabel(bounded(feed.updated_at,80),true);
@@ -182,10 +242,11 @@ async function refresh(bust = false) {
     notice.textContent = hasFeed ? "Couldn’t refresh. You’re still seeing the last loaded listings." : "Couldn’t load today’s listings. Try Refresh jobs again.";
   } finally {
     refreshButton.disabled = false;
-    refreshButton.textContent = "Refresh jobs";
+    refreshLabel.textContent = "Refresh jobs";
     list.setAttribute("aria-busy","false");
   }
 }
+filterInput.addEventListener("input", filterListings);
 refreshButton.addEventListener("click",() => refresh(true));
 refresh();
 </script>
