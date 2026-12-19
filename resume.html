@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0aEvZTZagE7VoxBABqQSQzZrEbg7hH6hChiYH8eCBZ4='; worker-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'"><title>JobPilot • Résumé studio</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-bIjkqti/fXfyrAvfL+Bklv3IhA6DuOBAJT+wOfJlV+w='; worker-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'"><title>JobPilot • Résumé studio</title>
 <style>
 /* Keep the workspace in the same visual family as the job board. */
 :root{--bg:#0b0e15;--panel:#121722;--alt:#171e2d;--stroke:#2a3448;--ink:#f0f4fc;--muted:#aab8cf;--blue:#a9b8ff;--mint:#86e5bf;--warn:#edc783;--max:1140px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}*,::before,::after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}a{color:inherit;text-underline-offset:3px}input,button,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}.top{position:sticky;top:0;z-index:3;background:#0d111af5;border-bottom:1px solid #222b3b;backdrop-filter:blur(12px)}.top-inner{height:60px;display:flex;justify-content:space-between;gap:8px;align-items:center}.brand{display:inline-flex;align-items:center;gap:9px;font-weight:820;letter-spacing:-.05em;text-decoration:none;font-size:1.23rem}.brand strong{color:var(--blue)}.brand-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#becaff,#859aff);color:#172142}.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.top-tools{display:flex;gap:7px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;border-radius:9px;border:1px solid #3c4860;background:#222c40;padding:.34rem .7rem;color:#e5ecff;font-size:.77rem;font-weight:750;text-decoration:none;white-space:nowrap}.btn:hover:not(:disabled){background:#303e5b}.btn.main{color:#151f3c;background:var(--blue);border-color:var(--blue)}.btn.main:hover:not(:disabled){background:#c8d1ff}.btn.subtle{background:transparent;color:#bdcae1;border-color:#344056}.btn.danger{color:#ffc6c8}.btn .icon{width:15px;height:15px}.skip{position:fixed;z-index:10;left:9px;top:9px;transform:translateY(-130%);padding:.55rem .8rem;background:var(--alt);border-radius:8px}.skip:focus{transform:none}.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:21px 0 13px}.eyebrow{margin:0 0 .25rem;color:var(--blue);font-size:.67rem;font-weight:820;letter-spacing:.123em;text-transform:uppercase}.mast h1{font-size:clamp(1.77rem,4vw,2.72rem);line-height:1.08;letter-spacing:-.064em;margin:0 0 .3rem}.mast p:not(.eyebrow){font-size:.83rem;color:var(--muted);margin:0;max-width:600px}.chip{display:inline-flex;align-items:center;gap:6px;min-height:23px;border-radius:40px;background:#1e3441;color:#a5ecd3;border:1px solid #36544f;font-size:.67rem;font-weight:760;padding:.22rem .51rem;white-space:nowrap}.chip .icon{width:13px;height:13px}.target{display:flex;align-items:center;justify-content:space-between;gap:13px;background:linear-gradient(135deg,#192642,#151b2c);border:1px solid #344669;border-radius:12px;padding:10px 12px;margin-bottom:13px}.target h2{font-size:.88rem;letter-spacing:-.016em;margin:1px 0 2px;overflow-wrap:anywhere}.target p{margin:0;color:#abbadb;font-size:.73rem;overflow-wrap:anywhere}.grid{display:grid;gap:12px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:start}.stack{display:grid;gap:12px;min-width:0}.card{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;padding:13px;min-width:0}.card-header{display:flex;align-items:start;justify-content:space-between;gap:8px;margin-bottom:6px}.card-header h2{font-size:1rem;line-height:1.2;letter-spacing:-.023em;margin:0}.card-header p,.note{font-size:.74rem;color:var(--muted);margin:3px 0 0}.lab{display:flex;align-items:center;gap:7px}.step{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#283756;color:#d1ddff;font-size:.66rem;font-weight:850;flex:none}.card label{font-weight:720;font-size:.75rem;display:block;margin:7px 0 3px}.card input:not([type=file]),.card textarea{width:100%;background:#0d131f;border:1px solid #38465d;border-radius:9px;padding:.48rem .56rem;font-size:.79rem;line-height:1.46;min-width:0}.card textarea{resize:vertical;min-height:103px}.card textarea::placeholder,.card input::placeholder{color:#8e9fb8}.card textarea.master{min-height:200px}.card textarea.draft{min-height:323px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.77rem;tab-size:4}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:7px 0 0}.banner{display:flex;justify-content:space-between;align-items:center;gap:9px;background:#19253b;border:1px solid #344664;border-radius:12px;padding:10px 12px}.banner strong{display:block;font-size:.8rem;line-height:1.2}.banner p{margin:2px 0 0;color:#b7c6df;font-size:.71rem}.summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:7px}.scorebox{background:#171f2e;border:1px solid #2a394e;border-radius:9px;padding:7px 8px;min-width:0}.scorebox strong{display:block;color:#dfe8fb;font-size:.75rem;line-height:1.2}.scorebox ul{margin:5px 0 0;padding:0;list-style:none;display:grid;gap:5px}.scorebox li,.small-info{overflow-wrap:anywhere;font-size:.7rem;color:var(--muted);line-height:1.36}.scorebox li b{font-size:.73rem;color:var(--mint)}.scorebox.was-missing li b{color:var(--warn)}.scorebox li span{display:block;margin-top:2px}.overall{font-size:.74rem;line-height:1.4;color:var(--muted);margin:7px 0 0}.privacy-note{margin:11px 0 16px;border-top:1px solid #29334a;padding-top:9px;color:var(--muted);font-size:.73rem}.status{color:#c7d2ef;font-size:.72rem;margin:5px 0 0}.status.error{color:#ffbdc1}.card label.remember{display:flex;align-items:flex-start;gap:8px;line-height:1.32;font-size:.75rem;margin:7px 0 0;color:#dce5f7}.card label.remember input{width:auto;min-width:15px;height:15px;margin:2px 0 0;padding:0;accent-color:var(--blue)}.remember small{display:block;color:var(--muted);font-weight:460;margin-top:2px}.help-text{margin:4px 0 0;color:var(--muted);font-size:.71rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.print-only{display:none}
@@ -43,7 +43,7 @@ body{background:radial-gradient(ellipse at 5% 0,#e3efe4 0%,transparent 40rem),va
 <div class="top-tools"><span class="chip"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg> Browser-only</span><a class="btn subtle" href="./"><svg class="icon" aria-hidden="true"><use href="#back"/></svg> Job feed</a></div>
 </div></header>
 <main id="studio" class="wrap">
-<header class="mast"><div><p class="eyebrow">Your application workspace</p><h1>Résumé studio</h1><p>Choose a job, bring the relevant experience forward, and review before you apply.</p></div><span class="chip"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg> No uploads or AI API</span></header>
+<header class="mast"><div><p class="eyebrow">Your application workspace</p><h1>Résumé studio</h1><p>Choose a job and download a résumé tailored from your own experience.</p></div><span class="chip"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg> No uploads or AI API</span></header>
 <section id="matched" class="target" aria-labelledby="selected-title" hidden><div><p class="eyebrow">Selected posting</p><h2 id="selected-title"></h2><p id="selected-meta"></p></div><a id="selected-link" class="btn subtle" target="_blank" rel="noopener noreferrer" hidden>Open posting <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></section>
 <div class="grid">
 <div class="stack">
@@ -51,23 +51,24 @@ body{background:radial-gradient(ellipse at 5% 0,#e3efe4 0%,transparent 40rem),va
 <details id="master-details" class="master-details"><summary>View or paste master text</summary><label class="sr" for="master">Master résumé contents</label><textarea id="master" class="master" rows="9" maxlength="120000" spellcheck="false" autocomplete="off" placeholder="Paste your résumé here, with its original role headings and bullets."></textarea></details>
 <input id="master-file" class="sr" type="file" accept=".pdf,.txt,.md,.markdown,application/pdf,text/plain,text/markdown" aria-label="Select a résumé PDF or text file" tabindex="-1">
 <p class="note">Accepts selectable-text PDFs, .txt, and .md. For scanned PDFs or Word, paste the text here.</p>
-<label class="remember"><input type="checkbox" id="remember" autocomplete="off"><span>Remember on this device after import<small>Off by default. Saves the PDF (if imported) and text locally in this browser. Avoid on shared computers.</small></span></label>
+<label class="remember"><input type="checkbox" id="remember" autocomplete="off"><span>Remember my master PDF on this device<small>Off by default. Saves the PDF (if imported) and text locally in this browser. Avoid on shared computers.</small></span></label>
 <div class="controls"><button type="button" id="save" class="btn subtle">Remember master now</button><button type="button" id="delete" class="btn subtle danger" disabled>Delete saved master</button></div>
 <p class="status" id="master-status" role="status">No data is saved unless you choose Save.</p>
 </section>
-<section class="card" aria-labelledby="job-heading"><div class="card-header"><div><div class="lab"><span class="step" aria-hidden="true">2</span><h2 id="job-heading">Target job</h2></div><p>Use the posting’s actual requirements. Check whether it allows drafting tools and what file type it asks for.</p></div></div>
+<section class="card" aria-labelledby="job-heading"><div class="card-header"><div><div class="lab"><span class="step" aria-hidden="true">2</span><h2 id="job-heading">Target job</h2></div><p>JobPilot starts from the requirements it has. You can paste the full posting here if the summary is incomplete.</p></div></div>
 <div class="field-row"><div><label for="job-title">Role title (optional)</label><input id="job-title" maxlength="180" autocomplete="off" placeholder="e.g. Oracle DBA"></div><div><label for="company">Employer (optional)</label><input id="company" maxlength="160" autocomplete="off" placeholder="Employer name"></div></div>
 <label for="description">Job description or requirements</label><textarea id="description" rows="6" maxlength="40000" spellcheck="false" autocomplete="off" placeholder="Paste the requirements from the original posting."></textarea>
 <p class="status" id="job-status" role="status"></p>
 </section>
 </div>
 <div class="stack">
-<div class="banner"><div><strong>Keep the facts. Change the emphasis.</strong><p>Moves relevant bullets up within each role. Edit only what you can support.</p></div><button type="button" id="generate" class="btn main">Generate draft</button></div>
-<section class="card" aria-labelledby="draft-heading"><div class="card-header"><div><div class="lab"><span class="step" aria-hidden="true">3</span><h2 id="draft-heading">Editable draft</h2></div><p>Review or edit the bullets before exporting. For the original layout, keep one replacement per original bullet.</p></div></div>
-<label class="sr" for="draft">Tailored résumé draft</label><textarea id="draft" class="draft" rows="14" maxlength="120000" spellcheck="false" autocomplete="off" placeholder="Generate a draft from your master résumé and the job requirements, then edit it here."></textarea>
-<div class="pdf-actions"><strong>Keep my original PDF layout</strong><p class="note">Works with supported, selectable single-line bullets. Font, background and page layout are left in place. This does not make an existing layout ATS-friendly by itself.</p><button id="same-pdf" type="button" class="btn main" disabled>Download same-style PDF</button><p class="status" id="same-status" role="status">Import your master PDF to use this option.</p></div>
-<div class="controls"><button id="download" type="button" class="btn main" disabled><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg> Download .txt</button><button id="print" type="button" class="btn subtle" disabled><svg class="icon" aria-hidden="true"><use href="#paper"/></svg> Print plain PDF</button><button id="copy" type="button" class="btn subtle" disabled>Copy draft</button></div>
-<p class="status" id="draft-status" role="status"></p>
+
+<section class="card" aria-labelledby="draft-heading"><div class="card-header"><div><div class="lab"><span class="step" aria-hidden="true">3</span><h2 id="draft-heading">Your tailored résumé</h2></div><p>JobPilot rewrites supported bullets and brings relevant experience forward. It doesn’t add skills or claims.</p></div></div>
+<div class="pdf-actions"><strong>Ready when your master and job are loaded</strong><p class="note">Download keeps the original font and background when the PDF supports safe edits. Otherwise you’ll get a plain, selectable-text copy.</p><button id="same-pdf" type="button" class="btn main" disabled>Download PDF</button><p class="status" id="same-status" role="status">Add your master résumé and job requirements to begin.</p></div>
+<details class="master-details"><summary>Review the draft or choose another format</summary>
+<label class="sr" for="draft">Tailored résumé draft</label><textarea id="draft" class="draft" rows="12" maxlength="120000" spellcheck="false" autocomplete="off" placeholder="The tailored draft will appear here automatically."></textarea>
+<div class="controls"><button id="generate" type="button" class="btn subtle">Regenerate draft</button><button id="download" type="button" class="btn subtle" disabled>Download text</button><button id="print" type="button" class="btn subtle" disabled>Print plain PDF</button><button id="copy" type="button" class="btn subtle" disabled>Copy draft</button></div>
+<p class="status" id="draft-status" role="status"></p></details>
 </section>
 <section class="card" aria-labelledby="evidence-heading"><div class="card-header"><div><h2 id="evidence-heading">Evidence check</h2><p>Keyword evidence isn’t a hiring score or proof of proficiency.</p></div></div>
 <div class="summary"><div class="scorebox"><strong>Found in your résumé</strong><ul id="hits"><li>Generate a draft to compare.</li></ul></div><div class="scorebox was-missing"><strong>Not confirmed by your text</strong><ul id="gaps"><li>Missing evidence won’t be added.</li></ul></div></div>
@@ -124,6 +125,35 @@ const plain=line=>{
   if(heading(line))return line.replace(/^(\s*)#{1,6}\s+/,"$1").replace(/^(\s*)\*\*(.+)\*\*(\s*)$/,"$1$2$3");
   return line;
 };
+// Rephrase only existing achievements. Never copy a claim from a posting.
+function tailorPoint(line, section, weight){
+  const bullet=line.match(BULLET);
+  if(section!=="experience"||!bullet||weight(line)===0)return line;
+  const text=bullet[2];let sentence=text;
+  // Independent, complete clauses only. Keep qualifiers and metrics attached.
+  const clauses=text.split(/; +/);
+  const action=/^(?:Administered|Assisted|Automated|Built|Configured|Coordinated|Created|Documented|Handled|Implemented|Maintained|Managed|Migrated|Monitored|Optimized|Patched|Performed|Prepared|Reviewed|Supported|Tested|Tracked|Troubleshot|Updated|Used)\b/i;
+  if(clauses.length>1&&clauses.length<=3&&clauses.every(c=>action.test(c))&&
+     !/\b(?:then|before|after|first|finally|respectively|therefore|so that)\b/i.test(text)){
+    const period=/\.$/.test(text)?"." : "";
+    const ranked=clauses.map((c,i)=>({c:c.replace(/\.$/,""),i,w:weight(c)})).sort((a,b)=>b.w-a.w||a.i-b.i);
+    if(ranked.some((v,i)=>v.i!==i))sentence=ranked.map(({c},i)=>i?c[0].toLowerCase()+c.slice(1):c[0].toUpperCase()+c.slice(1)).join("; ")+period;
+  }
+  const soften = [
+    [/^(?:Was )?involved in (.+)$/i,"Contributed to $1"],
+    [/^Provided support for (.+)$/i,"Supported $1"],
+    [/^Provided assistance (?:with|for) (.+)$/i,"Assisted with $1"],
+    [/^Carried out (.+)$/i,"Performed $1"],
+    [/^Performed monitoring of (.+)$/i,"Monitored $1"],
+    [/^Performed maintenance (?:on|of) (.+)$/i,"Maintained $1"],
+    [/^Performed troubleshooting (?:on|of) (.+)$/i,"Troubleshot $1"]
+  ];
+  for(const [pattern,replacement] of soften){
+    if(pattern.test(sentence)){sentence=sentence.replace(pattern,replacement);break;}
+  }
+  if(sentence===text)return line;
+  return line.slice(0,line.length-text.length)+sentence;
+}
 function rearrange(masterText,posting){
   const lines=normalText(masterText).split("\n");
   const jobLines=normalText(posting).split("\n").map(v=>v.slice(0,4000)).filter(Boolean);
@@ -139,7 +169,12 @@ function rearrange(masterText,posting){
   });
   const canMove=checks.filter(c=>c.found).map(c=>c.term);
   const weight=line=>canMove.reduce((score,t)=>score+(mention(line.slice(0,4000),t)?.kind==="text"?1:0),0);
-  let section=null, changes=0, output=[];
+  let section=null, changes=0, rewrites=0, output=[];
+  const polish=line=>{
+    const next=tailorPoint(line,section,weight);
+    if(next!==line)rewrites++;
+    return next;
+  };
   for(let i=0;i<lines.length;){
     const line=lines[i];const type=heading(line);
     if(type){section=type;output.push(line);i++;continue;}
@@ -150,11 +185,11 @@ function rearrange(masterText,posting){
       const next=lines[j], prev=lines[i-1], nextBullet=next?.match(BULLET);
       const unsafe=!!next&&(!!nextBullet&&nextBullet[1]!==b[1] || !nextBullet && (/^\s+\S/.test(next)|| /^[a-z(]/.test(next)));
       const numberedAdjacent=!!prev&&/^\s*\d+[.)]\s/.test(prev)||!!next&&/^\s*\d+[.)]\s/.test(next);
-      if(!unsafe && !numberedAdjacent && j-i>1){
+      if(!unsafe && !numberedAdjacent){
         const old=lines.slice(i,j);
         const ranked=old.map((text,n)=>({text,n,score:weight(text)})).sort((a,b)=>b.score-a.score||a.n-b.n);
         if(ranked.some((item,n)=>item.n!==n))changes++;
-        output.push(...ranked.map(x=>x.text));
+        output.push(...ranked.map(x=>polish(x.text)));
       }else output.push(...lines.slice(i,j));
       i=j;continue;
     }
@@ -171,11 +206,11 @@ function rearrange(masterText,posting){
     }
     output.push(line);i++;
   }
-  return {draft:output.map(plain).join("\n"),checks,changes};
+  return {draft:output.map(plain).join("\n"),checks,changes,rewrites};
 }
 function element(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;}
 function msg(where,text,error=false){const e=d(where);e.textContent=text;e.classList.toggle("error",error);}
-function evidence(checks,changed){
+function evidence(checks,changed,rewrites){
   const hit=d("hits"),gap=d("gaps");hit.replaceChildren();gap.replaceChildren();
   for(const c of checks){
     const li=element("li"), name=element("b",c.term.label);
@@ -184,7 +219,7 @@ function evidence(checks,changed){
   }
   if(!hit.children.length)hit.append(element("li","No supported keyword evidence found."));
   if(!gap.children.length)gap.append(element("li",checks.length?"No gaps among the recognized terms. Review the full requirements anyway.":"No recognized job keywords. Review the full requirements yourself."));
-  d("changes").textContent=changed?changed+" local "+(changed===1?"group was":"groups were")+" reordered. Wording, dates, titles, and employers were preserved. Bullet and heading markers may have been simplified.": "No safe group needed reordering. The draft keeps the original wording and order. Bullet and heading markers may have been simplified.";
+  d("changes").textContent=[rewrites?rewrites+" experience "+(rewrites===1?"bullet":"bullets")+" rephrased.":"",changed?changed+" "+(changed===1?"group":"groups")+" reordered.":"",rewrites||changed?"No experience, skills, dates or employers were added.":"No safe wording or order change was found. Your wording was kept."].filter(Boolean).join(" ");
 }
 function safeLink(v){
   try{const u=new URL(v);return u.protocol==="https:"&&!u.username&&!u.password&&/^[a-z0-9.-]+\.[a-z][a-z0-9-]+$/i.test(u.hostname)&&!/(?:^|\.)(?:local|test|internal|invalid|localhost)$/i.test(u.hostname)?v:null;}catch(_){return null;}
@@ -231,8 +266,8 @@ function loadMaster(){
 function exportsAvailable(){
   const ready=!!draft.value.trim();
   for(const id of ["download","print","copy"])d(id).disabled=!ready;
-  d("same-pdf").disabled=!sameStyleReady()||pdfBusy;
-  if(!pdfBusy&&!d("same-status").classList.contains("error")&&!d("same-status").textContent.startsWith("PDF downloaded"))msg("same-status",masterPDF?(masterPDF.text!==master.value?"Master text changed. Reimport the original PDF to preserve its layout.":ready?"Keeps the original page design when the edits fit.":"Master PDF ready. Generate a draft to enable export."):"Import your master PDF to use this option.");
+  d("same-pdf").disabled=!ready||pdfBusy;
+  if(!pdfBusy&&!d("same-status").classList.contains("error")&&!d("same-status").textContent.includes("downloaded"))msg("same-status",ready?"Tailored résumé ready to download.":master.value.trim()?"Add a job description to tailor your résumé.":"Import your master résumé to begin.");
 }
 let hasGenerated=false,dirty=false,readSequence=0,pdfEngine;
 const PDF_VERSION="6.5.438", PDF_BYTES=8_000_000, PDF_PAGES=12, TEXT_LIMIT=120000;
@@ -327,7 +362,7 @@ async function restoreMaster(){
   let saved;
   try{saved=await pdfStore("readonly",store=>store.get("master"));}catch(_){}
   if(ticket!==readSequence||master.value.trim())return;
-  if(!saved){loadMaster();return;}
+  if(!saved){loadMaster();autoDraft();return;}
   d("delete").disabled=false;
   if(typeof saved.text!=="string"||saved.text.length>TEXT_LIMIT)return;
   master.value=saved.text;
@@ -338,7 +373,7 @@ async function restoreMaster(){
       if(ticket===readSequence&&master.value===saved.text&&parsed.text===saved.text)masterPDF=parsed;
     }catch(_){}
   }
-  exportsAvailable();
+  autoDraft();
 }
 async function rememberMaster() {
   try{
@@ -371,29 +406,24 @@ function sameStyleEdits(original,drafted){
   }));
   return {pages,desired};
 }
-function patchPDF(original,pages){
+function runPDFWorker(payload){
   const worker=new Worker("./resume-preserve-worker.js");
   return new Promise((resolve,reject)=>{
     const done=()=>{clearTimeout(timer);worker.terminate();};
     const timer=setTimeout(()=>{done();reject(new ResumeImportError("Same-style export timed out. Try a simpler PDF or use the plain PDF."));},15000);
     worker.onmessage=({data})=>{done();if(data.result)resolve(data.result);else reject(new ResumeImportError(data.error));};
     worker.onerror=()=>{done();reject(new ResumeImportError("Could not open the PDF editor. Try reloading or use the plain PDF."));};
-    worker.postMessage({bytes:original.bytes,pages});
+    worker.postMessage(payload);
   });
 }
 function offerFile(blob,name){
   const url=URL.createObjectURL(blob),a=element("a");a.href=url;a.download=name;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
-d("same-pdf").addEventListener("click",async()=>{
-  if(!sameStyleReady()||pdfBusy)return;
-  const checkedDraft=draft.value, original=masterPDF;
-  pdfBusy=true;exportsAvailable();
-  msg("same-status","Checking the original layout and selectable text…");
-  try{
+async function originalStyle(original,checkedDraft){
     const {pages,desired}=sameStyleEdits(original,checkedDraft);
-    if(!pages.some(edits=>edits.length))throw new ResumeImportError("There are no bullet changes to export. Use your original PDF, or edit an existing bullet in the draft.");
-    const result=await patchPDF(original,pages);
+    if(!pages.some(edits=>edits.length))return original.bytes;
+    const result=await runPDFWorker({bytes:original.bytes,pages});
     const verified=await parsePDF(result);
     const actual=verified.layout.flatMap(page=>page.rows.map(row=>canonical(row.text)));
     if(JSON.stringify(actual)!==JSON.stringify(desired)||verified.layout.length!==original.layout.length)
@@ -408,12 +438,36 @@ d("same-pdf").addEventListener("click",async()=>{
           throw new ResumeImportError("A changed bullet is too wide for the original layout. Shorten it or use the plain PDF.");
       }
     }
-    if(draft.value!==checkedDraft||masterPDF!==original||master.value!==original.text)
-      throw new ResumeImportError("The draft or master changed while checking. Export again to get the current version.");
+    return result;
+}
+d("same-pdf").addEventListener("click",async()=>{
+  if(pdfBusy)return;
+  clearTimeout(refreshTimer);if(!dirty)autoDraft();
+  if(!draft.value.trim())return;
+  const checkedDraft=draft.value, original=sameStyleReady()?masterPDF:null;
+  pdfBusy=true;exportsAvailable();
+  msg("same-status","Preparing and checking your PDF…");
+  try{
+    let result,kept=false;
+    if(original){
+      try{result=await originalStyle(original,checkedDraft);kept=true;}
+      catch(_){/* Use a clearly labeled plain PDF when the original cannot be safely updated. */}
+    }
+    if(!result){
+      result=await runPDFWorker({plain:normalText(checkedDraft)});
+      const parsed=await parsePDF(result);
+      const flat=text=>canonical(text.replace(/\s+/g," "));
+      if(flat(parsed.text)!==flat(checkedDraft))
+        throw new ResumeImportError("Direct download couldn’t verify all text. Use Print plain PDF in the draft options.");
+    }
+    if(draft.value!==checkedDraft||original&&masterPDF!==original)
+      throw new ResumeImportError("The draft changed while checking. Download again to get the current version.");
     const slug=jt.value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,38);
-    offerFile(new Blob([result],{type:"application/pdf"}),slug?"resume-"+slug+".pdf":"resume-tailored.pdf");
-    msg("same-status","PDF downloaded. Selectable text checked. Open it to confirm the result visually before applying.");
-  }catch(error){msg("same-status",error instanceof ResumeImportError?error.message:"This PDF could not be edited safely. Try the original source document or the plain PDF.",true);}
+    offerFile(new Blob([result],{type:"application/pdf"}),"resume"+(slug?"-"+slug:"")+(kept?"":"-plain")+".pdf");
+    msg("same-status",kept?"Original-style PDF downloaded. Selectable text checked.":"Plain PDF downloaded. The original style wasn’t available for this edit.");
+  }catch(error){
+    msg("same-status",error instanceof ResumeImportError?error.message:"Couldn’t download this PDF directly. Use Print plain PDF in the draft options.",true);
+  }
   finally{pdfBusy=false;exportsAvailable();}
 });
 function editDraft(){dirty=true;exportsAvailable();msg("draft-status","Draft edited in this tab. Your saved master is unchanged.");}
@@ -435,7 +489,7 @@ d("master-file").addEventListener("change",async()=>{
     if(master.value.trim()&&master.value!==text&&!confirm("Replace the master text currently in this tab?")){msg("master-status","Import canceled. Your current text is unchanged.");return;}
     master.value=text;masterPDF=parsed;
     d("master-details").open=!parsed;
-    exportsAvailable();
+    autoDraft();
     const memo=wantRemember&&d("remember").checked?await rememberMaster():"not_saved";
     const notice=memo==="saved"?"Master saved in this browser.":memo==="kept"?"Your previous saved master wasn’t replaced.":memo==="unavailable"?"This browser didn’t allow local saving; the text is in this tab only.":"Text is in this tab only; nothing was saved.";
     msg("master-status",(isPDF?"Master PDF imported. ":"Text imported. ")+notice,memo==="unavailable");
@@ -455,16 +509,29 @@ d("delete").addEventListener("click",async()=>{
   try{await pdfStore("readwrite",store=>store.delete("master"));localStorage.removeItem(STORE);d("delete").disabled=true;msg("master-status","Deleted the saved master. The text open in this tab is unchanged.");}
   catch(_){msg("master-status","The browser didn’t confirm deletion. Check site data in browser settings.",true);}
 });
+function autoDraft(force=false){
+  if(dirty&&!force)return;
+  if(!master.value.trim()||!desc.value.trim()){
+    draft.value="";hasGenerated=false;exportsAvailable();return;
+  }
+  const result=rearrange(master.value,desc.value);
+  draft.value=result.draft;hasGenerated=true;dirty=false;
+  msg("same-status","Tailored résumé ready to download.");
+  evidence(result.checks,result.changes,result.rewrites);exportsAvailable();
+  msg("job-status","");msg("draft-status","Check the draft and the employer’s file instructions before submitting.");
+}
 d("generate").addEventListener("click",()=>{
-  if(!master.value.trim()){msg("master-status","Paste or import a master résumé first.",true);d("master-details").open=true;master.focus();return;}
-  if(!desc.value.trim()){msg("job-status","Paste the job description or requirements first.",true);desc.focus();return;}
-  if(dirty&&draft.value.trim()&&!confirm("Replace the edits currently in your draft? Download them first if you want to keep a copy."))return;
-  const result=rearrange(master.value,desc.value);draft.value=result.draft;hasGenerated=true;dirty=false;
-  evidence(result.checks,result.changes);exportsAvailable();
-  msg("job-status","");msg("draft-status","Draft ready. Review the exact wording and the employer’s file instructions before using it.");draft.focus();
+  if(dirty&&!confirm("Replace the edits you made to the draft?"))return;
+  autoDraft(true);
 });
-master.addEventListener("input",()=>{++readSequence;exportsAvailable();if(hasGenerated)msg("draft-status","The master has changed. Regenerate if you want to refresh this draft.");});
-desc.addEventListener("input",()=>{if(hasGenerated)msg("draft-status","The job description has changed. Regenerate to update the draft and evidence.");});
+let refreshTimer;
+function queueDraft(){
+  clearTimeout(refreshTimer);
+  if(!dirty)autoDraft();
+  else msg("draft-status","Your saved edits are still here. Choose Regenerate draft to use the latest requirements.");
+}
+master.addEventListener("input",()=>{++readSequence;queueDraft();});
+desc.addEventListener("input",()=>{clearTimeout(refreshTimer);refreshTimer=setTimeout(queueDraft,200);});
 draft.addEventListener("input",editDraft);
 d("download").addEventListener("click",()=>{
   if(!draft.value.trim())return;
