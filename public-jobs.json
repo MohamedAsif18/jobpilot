@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T10:55:12.756144+00:00",
+  "updated_at": "2026-12-21T21:10:56.843045+00:00",
   "listings": [
     {
       "title": "Expert DBA Oracle & MongoDB",
@@ -96,14 +96,6 @@
       "url": "https://jobs.smartrecruiters.com/Inetum2/744000159867229-administrateur-base-de-donnees-oracle-aws-h-f-",
       "description": "Role: Administrateur Base de Données Oracle / AWS (H/F)\nEmployer: Inetum\nLocation: PESSAC, fr\nTechnical terms in the posting: Oracle Database, Linux, Performance Tuning, PostgreSQL, AWS.\nRead the complete original posting for requirements, and paste it into Résumé Studio for more detail.",
       "listed_at": "2026-11-05"
-    },
-    {
-      "title": "DevOps Engineer (Database Administration & Cloud Infrastructure) - Aveiro",
-      "company": "Inetum",
-      "location": "Aveiro, Aveiro District, pt",
-      "url": "https://jobs.smartrecruiters.com/Inetum2/744000157110410-devops-engineer-database-administration-cloud-infrastructure-aveiro",
-      "description": "Role: DevOps Engineer (Database Administration & Cloud Infrastructure) - Aveiro\nEmployer: Inetum\nLocation: Aveiro, Aveiro District, pt\nExperience mentioned: 3 years.\nTechnical terms in the posting: Oracle Database, Linux, Performance Tuning, Backup and Recovery, PostgreSQL, Kubernetes, Azure, AWS.\nRead the complete original posting for requirements, and paste it into Résumé Studio for more detail.",
-      "listed_at": "2026-10-22"
     }
   ]
 }
