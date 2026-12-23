@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-23T10:30:15.048334+00:00",
+  "updated_at": "2026-12-23T19:10:27.323019+00:00",
   "listings": [
+    {
+      "title": "Infrastructure IT Database Engineer",
+      "company": "Eurofins",
+      "location": "Bengaluru, KA, in",
+      "url": "https://jobs.smartrecruiters.com/Eurofins/744000168714895-infrastructure-it-database-engineer",
+      "description": "Role: Infrastructure IT Database Engineer\nEmployer: Eurofins\nLocation: Bengaluru, KA, in\nTechnical terms in the posting: Oracle Database, RMAN, Data Guard, PL/SQL, Performance Tuning, Backup and Recovery.\nRead the complete original posting for requirements, and paste it into Résumé Studio for more detail.",
+      "listed_at": "2026-12-23"
+    },
     {
       "title": "Expert DBA Oracle & MongoDB",
       "company": "Inetum",
