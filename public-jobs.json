@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-24T10:43:08.456126+00:00",
+  "updated_at": "2026-12-24T18:59:08.685341+00:00",
   "listings": [
+    {
+      "title": "DBA Pleno",
+      "company": "Inetum",
+      "location": "São Paulo, br",
+      "url": "https://jobs.smartrecruiters.com/Inetum2/744000168897756-dba-pleno",
+      "description": "Role: DBA Pleno\nEmployer: Inetum\nLocation: São Paulo, br\nTechnical terms in the posting: OCI, PostgreSQL.\nRead the complete original posting for requirements, and paste it into Résumé Studio for more detail.",
+      "listed_at": "2026-12-24"
+    },
     {
       "title": "Infrastructure IT Database Engineer",
       "company": "Eurofins",
